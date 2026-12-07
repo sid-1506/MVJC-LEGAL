@@ -1,0 +1,27 @@
+/* MVJC: structure and palette follow the LexCore-style reference (warm cream, chocolate brown, bronze gold).
+   Headings use Gilroy when it is installed or self-hosted; otherwise Plus Jakarta Sans (closest free match).
+   To self-host Gilroy, put the .woff2 files in /public/fonts and add @font-face rules named "Gilroy" here. */
+:root {
+  /* Palette */
+  --cream: #f6f0e6;        /* page background */
+  --cream-2: #fbf7f0;      /* raised surfaces */
+  --cream-3: #efe6d7;      /* alternate bands */
+  --brown: #4a3212;        /* primary: buttons, headings, footer */
+  --brown-2: #36240c;      /* deeper brown for hovers and the footer base */
+  --gold: #a8865a;         /* accent: lines, icons, dots */
+  --gold-light: #c9ab7e;   /* accent on dark backgrounds */
+  --gold-text: #86683f;    /* accent used as small text on cream (AA contrast) */
+  --warm-grey: #8c8478;    /* secondary text, large sizes */
+  --muted: #6f675b;        /* secondary text, small sizes (AA contrast on cream) */
+  --dim: #d3c9b9;          /* statement words before they light up */
+  --line: #e2d7c5;
+  --line-strong: #cbbda6;
+  --on-dark: #e9dfcf;      /* body text on brown */
+
+  /* Type */
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Gilroy", "Plus Jakarta Sans", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --max: 1180px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

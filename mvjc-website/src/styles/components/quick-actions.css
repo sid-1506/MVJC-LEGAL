@@ -1,0 +1,17 @@
+/* Mobile quick actions: call and WhatsApp on every page (brief, Section 4.4) */
+.quick-actions {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(246, 240, 230, 0.96); border-top: 1px solid var(--line);
+}
+.qa { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 2px; font-size: 0.86rem; font-weight: 600; color: #fff; }
+.qa-call { background: var(--brown); }
+.qa-wa { background: var(--gold-text); }
+body { padding-bottom: 66px; }
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  body { padding-bottom: 0; }
+  .quick-actions { display: none; }
+}

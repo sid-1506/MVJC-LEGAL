@@ -1,0 +1,25 @@
+.lx-form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px 28px; margin-bottom: 20px; }
+.lx-field { display: flex; flex-direction: column; gap: 4px; }
+.lx-field > span { font-size: 0.74rem; color: var(--muted); }
+.lx-field input, .lx-field select {
+  font: inherit; font-size: 0.95rem; color: var(--brown);
+  border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0;
+  background: transparent; padding: 8px 0; min-height: 40px;
+  transition: border-color 0.25s ease;
+}
+.lx-field select { -webkit-appearance: none; appearance: none; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234A3212' stroke-width='1.4'/%3E%3C/svg%3E") right 2px center no-repeat;
+}
+.lx-field input:focus, .lx-field select:focus { outline: none; border-bottom-color: var(--brown); }
+.lx-form-note { font-size: 0.78rem; color: var(--muted); background: var(--cream-3); padding: 10px 12px; }
+.lx-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
+.lx-consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brown); flex: none; }
+.lx-consent a { color: var(--brown); text-decoration: underline; }
+.lx-status { margin: 14px 0 0; font-size: 0.86rem; font-weight: 600; }
+.lx-status.is-ok { color: #3f6b33; }
+.lx-status.is-error { color: #b42318; }
+
+/* Tablet (680px and up) */
+@media (min-width: 680px) {
+  .lx-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

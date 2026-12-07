@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" role="img" aria-label="Bronze statue of Lady Justice holding scales and a sword">
+  <defs>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3e220d"/>
+      <stop offset="0.3" stop-color="#8f5426"/>
+      <stop offset="0.48" stop-color="#d99a5c"/>
+      <stop offset="0.62" stop-color="#a9672f"/>
+      <stop offset="1" stop-color="#3a1f0b"/>
+    </linearGradient>
+    <linearGradient id="bronzeDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b3c18"/>
+      <stop offset="1" stop-color="#2e1808"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3415"/>
+      <stop offset="0.5" stop-color="#e3b07a"/>
+      <stop offset="1" stop-color="#5a3415"/>
+    </linearGradient>
+    <linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.7" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="620">
+      <rect width="400" height="620" fill="url(#fadeGrad)"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#fade)">
+    <!-- Sword (behind the robe hem) -->
+    <polygon points="252,334 262,331 314,575 306,580" fill="url(#blade)"/>
+
+    <!-- Robe skirt -->
+    <path d="M174 318 C156 380 136 470 112 600 L306 600 C286 488 250 384 226 318 Z" fill="url(#bronze)"/>
+    <!-- Torso -->
+    <path d="M166 188 C180 176 220 176 234 188 L242 240 C238 270 228 300 226 326 L174 326 C172 300 162 270 158 240 Z" fill="url(#bronze)"/>
+    <!-- Belt -->
+    <path d="M174 300 Q200 312 226 300 L226 314 Q200 326 174 314 Z" fill="url(#bronzeDark)"/>
+    <!-- Robe folds -->
+    <g fill="none" stroke="#2e1808" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round">
+      <path d="M188 332 C178 420 166 500 152 600"/>
+      <path d="M204 334 C204 420 206 500 210 600"/>
+      <path d="M218 332 C234 420 252 500 270 600"/>
+      <path d="M184 200 C192 232 196 262 196 296"/>
+      <path d="M214 196 C210 232 210 262 212 296"/>
+    </g>
+    <g fill="none" stroke="#f0c48f" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round">
+      <path d="M196 336 C192 420 186 500 180 600"/>
+      <path d="M200 200 C202 232 204 262 204 296"/>
+    </g>
+
+    <!-- Lower arm holding the sword (viewer's right) -->
+    <path d="M230 196 C246 232 254 272 256 318" fill="none" stroke="url(#bronze)" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="257" cy="322" r="9" fill="url(#bronzeDark)"/>
+    <!-- Sword hilt -->
+    <line x1="238" y1="326" x2="278" y2="318" stroke="#4a2a12" stroke-width="6" stroke-linecap="round"/>
+    <line x1="256" y1="320" x2="250" y2="300" stroke="#4a2a12" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="249" cy="296" r="5" fill="#4a2a12"/>
+
+    <!-- Neck and head -->
+    <path d="M191 158 L209 158 L211 180 L189 180 Z" fill="url(#bronze)"/>
+    <circle cx="214" cy="126" r="14" fill="url(#bronzeDark)"/>
+    <ellipse cx="200" cy="140" rx="20" ry="24" fill="url(#bronze)"/>
+    <!-- Hair -->
+    <path d="M180 136 C180 112 220 108 222 134 C214 124 190 122 180 136 Z" fill="url(#bronzeDark)"/>
+    <!-- Blindfold -->
+    <rect x="179" y="133" width="43" height="9" rx="3" fill="#2e1808"/>
+    <path d="M220 137 C230 142 236 150 238 160 C230 154 224 150 218 144 Z" fill="#2e1808"/>
+
+    <!-- Raised arm holding the scales (viewer's left) -->
+    <path d="M170 196 C142 170 110 130 95 82" fill="none" stroke="url(#bronze)" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="94" cy="76" r="9" fill="#5a3415"/>
+
+    <!-- Scales -->
+    <line x1="94" y1="40" x2="94" y2="86" stroke="#4a2a12" stroke-width="4"/>
+    <circle cx="94" cy="36" r="5" fill="#4a2a12"/>
+    <line x1="30" y1="92" x2="158" y2="86" stroke="#4a2a12" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#4a2a12" stroke-width="1.6">
+      <line x1="30" y1="92" x2="10" y2="176"/>
+      <line x1="30" y1="92" x2="50" y2="176"/>
+      <line x1="158" y1="86" x2="138" y2="168"/>
+      <line x1="158" y1="86" x2="178" y2="168"/>
+    </g>
+    <path d="M3 176 Q30 198 57 176 Z" fill="url(#bronze)"/>
+    <path d="M131 168 Q158 190 185 168 Z" fill="url(#bronze)"/>
+  </g>
+</svg>

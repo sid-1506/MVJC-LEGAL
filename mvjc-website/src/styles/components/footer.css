@@ -1,0 +1,35 @@
+/* Footer: ASCII painting banner, then dark brown footer */
+.lx-footer { background: var(--brown); color: var(--on-dark); overflow: hidden; }
+.lx-ascii { display: block; background: var(--brown-2); }
+.lx-ascii img { width: 100%; height: 240px; max-width: none; object-fit: cover; object-position: center; }
+.lx-footer-main { padding: 56px 0 28px; border-top: 1px solid rgba(201, 171, 126, 0.35); }
+.lx-footer-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+/* Original logo (navy/teal) sits on a cream plate so it stays legible on brown, unchanged. */
+.lx-logo-plate { display: inline-block; margin-bottom: 18px; padding: 12px 16px; background: var(--cream); border-radius: 2px; }
+.lx-logo-plate img { height: 39px; width: auto; }
+.lx-footer-brand p { font-size: 0.86rem; max-width: 320px; }
+.lx-footer h4 { color: var(--gold-light); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.lx-footer li { margin: 8px 0; font-size: 0.88rem; }
+.lx-footer a { color: #f3ebdd; transition: color 0.2s ease; }
+.lx-footer a:hover { color: var(--gold-light); }
+.lx-footer-addr { color: var(--on-dark); opacity: 0.8; }
+.lx-footer-word {
+  font-family: var(--font-head);
+  font-size: clamp(6rem, 34vw, 21rem); font-weight: 800; line-height: 0.82; letter-spacing: -0.05em;
+  color: rgba(246, 240, 230, 0.07); margin: 40px 0 20px; white-space: nowrap; user-select: none;
+}
+.lx-footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 18px; font-size: 0.76rem; line-height: 1.6; }
+.lx-disclaimer { color: rgba(233, 223, 207, 0.78); }
+
+/* Tablet (680px and up) */
+@media (min-width: 680px) {
+  .lx-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lx-ascii img { height: 340px; }
+}
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  .lx-ascii img { height: 420px; }
+  .lx-footer-main { padding-top: 72px; }
+  .lx-footer-top { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+}

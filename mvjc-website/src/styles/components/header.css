@@ -1,0 +1,46 @@
+/* Header */
+.lx-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(246, 240, 230, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.lx-header.is-scrolled { border-color: var(--line); }
+.lx-header.is-menu-open { background: var(--cream); border-color: transparent; }
+.lx-header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+/* The client's original logo file, shown as-is (only scaled). */
+.lx-brand { display: block; flex: none; }
+.lx-brand img { height: 31px; width: auto; }
+
+.lx-nav { display: none; }
+.lx-nav-cta { display: none; }
+
+/* Hamburger that morphs into an X */
+.lx-toggle {
+  width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--brown);
+}
+.lx-bars { position: relative; display: block; width: 22px; height: 14px; }
+.lx-bars span {
+  position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 1px; background: currentColor;
+  transition: transform 0.38s var(--ease), opacity 0.2s ease;
+}
+.lx-bars span:nth-child(1) { top: 0; }
+.lx-bars span:nth-child(2) { top: 6.25px; }
+.lx-bars span:nth-child(3) { top: 12.5px; }
+.lx-toggle.is-open .lx-bars span:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
+.lx-toggle.is-open .lx-bars span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.lx-toggle.is-open .lx-bars span:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  .lx-header-inner { height: 84px; }
+  .lx-brand img { height: 39px; }
+  .lx-nav { display: flex; align-items: center; gap: 30px; }
+  .lx-nav a { padding: 4px 0; font-size: 0.86rem; font-weight: 500; transition: color 0.2s ease; }
+  .lx-nav a:hover { color: var(--gold-text); }
+  .lx-nav a.active { color: var(--brown); }
+  .lx-nav a.active::before { content: "•"; margin-right: 6px; color: var(--gold); }
+  .lx-nav-cta { display: inline-flex; }
+}

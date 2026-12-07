@@ -1,0 +1,22 @@
+/* Stylesheet entry. Order matters: tokens and base first, then components, sections and pages
+   (each file keeps its own tablet/desktop rules after its base rules), motion last so .reveal
+   and the reduced-motion overrides win. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components/buttons.css";
+@import "./components/header.css";
+@import "./components/mobile-menu.css";
+@import "./components/scroll-badge.css";
+@import "./components/form.css";
+@import "./components/footer.css";
+@import "./components/quick-actions.css";
+@import "./sections/home/hero.css";
+@import "./sections/home/statement.css";
+@import "./sections/home/stats.css";
+@import "./sections/home/requirement-map.css";
+@import "./sections/home/process.css";
+@import "./sections/home/services-overview.css";
+@import "./sections/home/consultation.css";
+@import "./pages/inner-pages.css";
+@import "./pages/sector-desks.css";
+@import "./motion.css";

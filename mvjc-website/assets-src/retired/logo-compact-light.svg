@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="196 112 1090 246" role="img" aria-label="MVJC">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&amp;display=swap');</style>
+  <polygon fill="#FFFFFF" points="208,133 345,232 258,232 258,312 208,350"/>
+  <polygon fill="#3FC1AA" points="305,350 498,122 498,182 358,350"/>
+  <polygon fill="#FFFFFF" points="447,232 498,186 498,350 447,310"/>
+  <rect x="564" y="122" width="5" height="223" fill="#FFFFFF"/>
+  <text x="628" y="310" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="206" letter-spacing="2" fill="#FFFFFF">MVJC</text>
+</svg>

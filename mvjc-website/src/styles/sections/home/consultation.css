@@ -1,0 +1,9 @@
+/* Consultation and form */
+.lx-consult { padding: 88px 0; background: var(--cream-2); border-top: 1px solid var(--line); }
+.lx-consult-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  .lx-consult { padding: 128px 0; }
+  .lx-consult-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; align-items: start; }
+}

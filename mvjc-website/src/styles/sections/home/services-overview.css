@@ -1,0 +1,26 @@
+/* Services list */
+.lx-services { padding: 24px 0 88px; }
+.lx-services-head { margin-bottom: 24px; }
+.lx-service-list { border-bottom: 1px solid var(--line); }
+.lx-service-row {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 28px; gap: 4px 12px; align-items: baseline;
+  padding: 20px 0; border-top: 1px solid var(--line);
+}
+.lx-service-n { font-size: 0.78rem; font-weight: 600; color: var(--gold-text); }
+.lx-service-t { font-family: var(--font-head); font-size: 1.08rem; font-weight: 600; transition: color 0.25s ease; }
+.lx-service-l { grid-column: 2 / 3; font-size: 0.86rem; color: var(--muted); }
+.lx-service-a { grid-column: 3; grid-row: 1; text-align: right; color: var(--gold); transition: transform 0.25s var(--ease); }
+.lx-service-row:hover .lx-service-t { color: var(--gold-text); }
+.lx-service-row:hover .lx-service-a { transform: translate(3px, -3px); }
+
+/* Tablet (680px and up) */
+@media (min-width: 680px) {
+  .lx-service-row { grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.4fr) 28px; }
+  .lx-service-l { grid-column: 3; grid-row: 1; }
+  .lx-service-a { grid-column: 4; }
+}
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  .lx-services { padding: 40px 0 128px; }
+}

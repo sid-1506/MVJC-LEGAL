@@ -1,0 +1,14 @@
+/* Statement: grey to brown, word by word */
+.lx-statement { padding: 72px 0 56px; }
+.lx-statement-text {
+  text-align: center; margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 3.8vw, 2.3rem); font-weight: 600; line-height: 1.36; letter-spacing: -0.015em;
+}
+.lx-statement-text span { color: var(--dim); transition: color 0.35s ease; }
+.lx-statement-text span.is-lit { color: var(--brown); }
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  .lx-statement { padding: 112px 0 80px; }
+}

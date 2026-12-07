@@ -1,0 +1,45 @@
+/* Full-screen mobile menu */
+html.lx-menu-open, html.lx-menu-open body { overflow: hidden; }
+.lx-menu {
+  position: fixed; inset: 0; z-index: 90;
+  padding-top: 68px;
+  background: var(--cream);
+  overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; transform: translateY(-10px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s;
+}
+.lx-menu.is-open {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.38s var(--ease), transform 0.38s var(--ease), visibility 0s;
+}
+.lx-menu-inner {
+  width: min(100% - 40px, var(--max)); margin-inline: auto; min-height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
+  padding: 20px 0 calc(28px + env(safe-area-inset-bottom));
+}
+.lx-menu-links li, .lx-menu-foot {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.lx-menu.is-open .lx-menu-links li, .lx-menu.is-open .lx-menu-foot {
+  opacity: 1; transform: none;
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  transition-delay: calc(90ms + var(--i, 0) * 60ms);
+}
+.lx-menu-links a {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-family: var(--font-head); font-size: clamp(1.9rem, 9.5vw, 2.6rem); font-weight: 600;
+  letter-spacing: -0.025em; line-height: 1.1; color: var(--brown);
+}
+.lx-menu-links a.active { color: var(--gold-text); }
+.lx-menu-n { font-family: var(--font-body); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.08em; color: var(--gold-text); min-width: 22px; }
+.lx-menu-cta { width: 100%; min-height: 52px; font-size: 0.95rem; }
+.lx-menu-contact { display: grid; gap: 6px; margin-top: 22px; font-size: 0.92rem; }
+.lx-menu-contact a { color: var(--brown); }
+.lx-menu-hours { margin: 12px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+/* Desktop (960px and up) */
+@media (min-width: 960px) {
+  .lx-toggle, .lx-menu { display: none; }
+}

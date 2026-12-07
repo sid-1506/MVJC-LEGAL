@@ -1,0 +1,21 @@
+/* Scroll reveal (shared component) */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.lx-rise { animation: lxRise 0.9s var(--ease) both; }
+
+/* Hold the hero's entrance animations until the loading screen has gone. */
+html.is-loading .lx-rise, html.is-loading .lx-statue, html.is-loading .lx-frame, html.is-loading .lx-bigword { animation-play-state: paused; }
+
+@keyframes lxRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes lxFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lxSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .lx-rise, .lx-statue, .lx-frame, .lx-bigword { animation: none; }
+  .lx-menu, .lx-menu.is-open, .lx-menu-links li, .lx-menu-foot, .lx-bars span { transition: none !important; }
+  .lx-menu { transform: none; }
+  .lx-badge-ring { animation: none; }
+  .lx-statement-text span, .lx-btn span { transition: none; }
+}
