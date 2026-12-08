@@ -1,40 +1,16 @@
-import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "@/lib/motion.js";
+import { useReveal } from "@/motion";
 
-// Minimal scroll effect: content fades up once it enters the viewport.
-// Turned off for users who prefer reduced motion.
-export default function Reveal({ as: Tag = "div", className = "", delay = 0, children, ...rest }) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const reduce = prefersReducedMotion();
-    if (reduce || !("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setVisible(true);
-            io.disconnect();
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    if (ref.current) io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-
+// Adds "is-in" once the element enters the viewport (about 15% visible, once).
+// By default the element itself fades up; with group it only switches its children on:
+// anything inside with .lx-fade, .lx-word, .lx-settle, .lx-rule-draw or a doodle.
+// `i` staggers items in a group, `delay` is in milliseconds.
+export default function Reveal({ as: Tag = "div", className = "", group = false, i, delay, style, children, ...rest }) {
+  const [ref, inView] = useReveal();
+  const vars = { ...style };
+  if (i !== undefined) vars["--i"] = i;
+  if (delay) vars["--d"] = `${delay}ms`;
   return (
-    <Tag
-      ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-      {...rest}
-    >
+    <Tag ref={ref} className={`${group ? "" : "lx-fade"} ${inView ? "is-in" : ""} ${className}`} style={vars} {...rest}>
       {children}
     </Tag>
   );

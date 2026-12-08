@@ -1,0 +1,41 @@
+/* "Our Pillars.": four hairline boxes, stepped on wide screens; the professional support strip
+   as one dark card; and the outlined moving band. */
+.lx-pillars { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; padding: 0 1px 1px 0; }
+.lx-pillar { display: flex; flex-direction: column; min-height: 240px; padding: 16px 18px 20px; margin: 0 -1px -1px 0; }
+.lx-pillar .lx-doodle { margin-top: 26px; }
+.lx-pillar h3 { margin: auto 0 6px; padding-top: 22px; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.lx-pillar p { margin: 0; max-width: 34ch; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
+
+.lx-support { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; padding: 26px 20px; }
+.lx-support-title { margin: 12px 0 0; max-width: 20em; font-size: clamp(1.2rem, 1rem + 1.2vw, 1.9rem); font-weight: 500; line-height: 1.18; letter-spacing: -0.025em; text-transform: uppercase; color: var(--cream); }
+.lx-support-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.lx-support-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding-top: 18px; border-top: 1px solid var(--line-dark); }
+.lx-support-card h4 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: var(--cream); }
+.lx-support-card p { margin: 0; font-size: 0.88rem; line-height: 1.55; color: var(--on-dark-muted); }
+
+/* Outlined text band, moved sideways by the scroll position. */
+.lx-band { position: relative; z-index: 2; overflow: hidden; padding: 26px 0; background: var(--cream); border-block: 1px solid var(--line-strong); }
+.lx-band-row {
+  display: flex; gap: 0.3em; width: max-content; margin: 0; white-space: nowrap; will-change: transform;
+  font-family: var(--font-head); font-size: clamp(3rem, 12.5vw, 8.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase;
+  color: var(--line-strong);
+}
+@supports (-webkit-text-stroke: 1px #000) {
+  .lx-band-row { color: transparent; -webkit-text-stroke: 1px var(--text-soft); }
+}
+
+@media (min-width: 600px) {
+  .lx-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .lx-support { padding: 40px; }
+  .lx-support-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .lx-support-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (min-width: 1024px) {
+  .lx-pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 57px; }
+  .lx-pillar { min-height: 280px; padding: 18px 22px 24px; }
+  .lx-pillar:nth-child(even) { transform: translateY(56px); }
+  .lx-support { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; margin-top: 88px; padding: 52px 48px; align-items: end; }
+  .lx-band { padding: 36px 0; }
+}

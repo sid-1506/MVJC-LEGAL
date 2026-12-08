@@ -1,56 +1,36 @@
-"""Builds the optimised WebP images used on the site from the originals in assets-src/.
+"""Builds the optimised images used on the site.
 
 Run from the project root:  python3 scripts/build-images.py
-Needs Pillow (pip install pillow). The statue cutout itself comes from
-scripts/remove-bg.swift (macOS Vision), run once on assets-src/statue-src.jpg.
+Needs Pillow with WebP and AVIF support (pip install pillow).
 
-Outputs (public/images/):
-  lady-justice.webp          bronze statue, transparent background (hero)
-  pill-signing.webp          small photo inside the requirement-map headline
-  ascii-banner-desktop.webp  Pannini painting rendered as coloured text (footer)
-  ascii-banner-mobile.webp   same effect, mobile crop
-  sectors/*.webp             sector desk photos (Unsplash), 800x600
-  logo-splash.webp           smaller copy of the logo for the loading screen
-  logo-mvjc.webp             the client's original logo, white made transparent (lossless)
-  ../favicon.png             M mark cropped from the original logo
+Sources:
+  assets-src/                              photos
+  ../brand/mvjc-legal-consultancy-logo/    the MVJC Legal Consultancy logo (never redrawn here)
+
+Outputs (public/):
+  images/sectors/*.webp                           sector desk photos (Unsplash), 800x600, graded dark
+  images/hero/*.{avif,webp}                       dark full-width photos behind each page's title
+  images/dark/*.{avif,webp}                       dark photos for the home page cards
+  brand/*.svg                                     logo files, copied byte for byte
+  favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png
+                                                  icon-only mark, gold on burgundy
+  og-image.jpg                                    1200x630 crop of the logo mockup
 """
 
+import shutil
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets-src"
 OUT = ROOT / "public" / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 
-MONO_FONTS = [
-    "/System/Library/Fonts/Menlo.ttc",
-    "/System/Library/Fonts/Supplemental/Courier New Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
-]
-
-
 def save_webp(img, name, quality=80):
     path = OUT / name
     img.save(path, "WEBP", quality=quality, method=6)
     print(f"  {name:28s} {img.width}x{img.height}  {path.stat().st_size // 1024} KB")
-
-
-# 1. Statue: warm the blue-grey patina towards bronze, keep the transparency.
-def build_statue():
-    im = Image.open(SRC / "statue-cutout.png").convert("RGBA")
-    im = im.crop(im.getbbox())
-    r, g, b, a = im.split()
-    r = r.point(lambda v: min(255, int(v * 1.16 + 10)))
-    g = g.point(lambda v: min(255, int(v * 0.98 + 2)))
-    b = b.point(lambda v: int(v * 0.70))
-    rgb = Image.merge("RGB", (r, g, b))
-    rgb = ImageEnhance.Contrast(rgb).enhance(1.08)
-    rgb = ImageEnhance.Color(rgb).enhance(1.15)
-    out = Image.merge("RGBA", (*rgb.split(), a))
-    out.thumbnail((1000, 1100), Image.LANCZOS)
-    save_webp(out, "lady-justice.webp", quality=86)
 
 
 def crop_to_ratio(img, ratio, y_bias=0.5, x_bias=0.5):
@@ -65,159 +45,107 @@ def crop_to_ratio(img, ratio, y_bias=0.5, x_bias=0.5):
     return img.crop((0, y, w, y + nh))
 
 
-# 2. Full-bleed painting section.
-def build_painting():
-    im = Image.open(SRC / "cole.jpg").convert("RGB")
-    im = crop_to_ratio(im, 16 / 9, y_bias=0.55)
-    for width in (2400, 1200):
-        save_webp(im.resize((width, int(width * 9 / 16)), Image.LANCZOS), f"painting-{width}.webp", quality=76)
+# 2. Brand files from the MVJC Legal Consultancy logo folder. The SVGs are copied byte for byte;
+#    the PNG icons are plain resizes of the supplied icon PNG; the Open Graph image is a crop of
+#    the supplied mockup. Nothing is redrawn, recoloured or re-typeset.
+BRAND = ROOT.parent / "brand" / "mvjc-legal-consultancy-logo"
+PUBLIC = ROOT / "public"
+BRAND_SVGS = {
+    "mvjc-legal-logo-horizontal-gold.svg": "logo-horizontal-gold.svg",
+    "mvjc-legal-logo-horizontal-dark.svg": "logo-horizontal-dark.svg",
+    "mvjc-legal-logo-stacked-gold.svg": "logo-stacked-gold.svg",
+    "mvjc-legal-icon-gold.svg": "icon-gold.svg",
+    "mvjc-legal-icon-burgundy.svg": "icon-burgundy.svg",
+}
 
 
-# 3. ASCII / text-dither banner: each cell becomes one character, coloured by the
-#    painting underneath, drawn over a dimmed copy of the painting.
-RAMP = ".:o0O"  # darker -> brighter
+def build_brand():
+    out = PUBLIC / "brand"
+    out.mkdir(exist_ok=True)
+    for src, dst in BRAND_SVGS.items():
+        shutil.copyfile(BRAND / src, out / dst)
+        print(f"  brand/{dst}")
+    shutil.copyfile(BRAND / "mvjc-legal-icon-burgundy.svg", PUBLIC / "favicon.svg")
+
+    icon = Image.open(BRAND / "png" / "mvjc-legal-icon-burgundy.png").convert("RGB")
+    for name, size in (("favicon-32.png", 32), ("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)):
+        icon.resize((size, size), Image.LANCZOS).save(PUBLIC / name, optimize=True)
+        print(f"  {name:28s} {size}x{size}")
+
+    # Open Graph image: a 1200x630 window of the mockup, centred on the logo.
+    mock = Image.open(BRAND / "png" / "mvjc-legal-logo-mockup@2x.png").convert("RGB")
+    cx, cy, w, h = 1050, 1362, 1800, 945
+    og = mock.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2)).resize((1200, 630), Image.LANCZOS)
+    og.save(PUBLIC / "og-image.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+    print(f"  {'og-image.jpg':28s} 1200x630  {(PUBLIC / 'og-image.jpg').stat().st_size // 1024} KB")
 
 
-def ascii_render(img, size, cell, font_size):
-    W, H = size
-    cw, ch = cell
-    base = img.resize((W, H), Image.LANCZOS)
-    cols, rows = W // cw, H // ch
-    cells = base.resize((cols, rows), Image.BOX)
-
-    bg = ImageEnhance.Brightness(base.filter(ImageFilter.GaussianBlur(2))).enhance(0.36)
-    canvas = bg.copy()
-    draw = ImageDraw.Draw(canvas)
-    font = None
-    for f in MONO_FONTS:
-        if Path(f).exists():
-            font = ImageFont.truetype(f, font_size)
-            break
-    if font is None:
-        raise SystemExit("No monospace font found; add one to MONO_FONTS")
-
-    px = cells.load()
-    for y in range(rows):
-        for x in range(cols):
-            r, g, b = px[x, y]
-            lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
-            char = RAMP[min(len(RAMP) - 1, int(lum * len(RAMP) * 1.05))]
-            boost = 1.28
-            color = (min(255, int(r * boost)), min(255, int(g * boost)), min(255, int(b * boost)))
-            draw.text((x * cw + cw / 2, y * ch + ch / 2), char, fill=color, font=font, anchor="mm")
-    return canvas
-
-
-def build_ascii_banner():
-    im = Image.open(SRC / "pannini.jpg").convert("RGB")
-    im = ImageEnhance.Color(im).enhance(1.12)
-    desktop = ascii_render(crop_to_ratio(im, 3.0, y_bias=0.35), (2400, 800), (13, 16), 18)
-    save_webp(desktop, "ascii-banner-desktop.webp", quality=78)
-    mobile = ascii_render(crop_to_ratio(im, 1.62, y_bias=0.4, x_bias=0.45), (780, 480), (12, 15), 16)
-    save_webp(mobile, "ascii-banner-mobile.webp", quality=78)
-
-
-# 4. Logo: the client's original file (assets-src/logo-original.jpg), not redrawn.
-#    Its white background is made transparent with an exact colour-to-alpha against white,
-#    so on white it looks identical to the original and shapes/colours are unchanged.
-def white_to_alpha(img):
-    img = img.convert("RGB")
-    out = Image.new("RGBA", img.size)
-    data = []
-    for r, g, b in img.getdata():
-        a = max(255 - r, 255 - g, 255 - b)
-        if a <= 4:  # JPEG noise in the white background
-            data.append((255, 255, 255, 0))
-            continue
-        k = 255 / a
-        data.append((
-            max(0, min(255, round(255 - (255 - r) * k))),
-            max(0, min(255, round(255 - (255 - g) * k))),
-            max(0, min(255, round(255 - (255 - b) * k))),
-            a,
-        ))
-    out.putdata(data)
-    return out
-
-
-def build_logo():
-    logo = white_to_alpha(Image.open(SRC / "logo-original.jpg"))
-    # Client request: drop the tagline line ("From business formation to business growth").
-    # Cut at the first empty row below the mark and wordmark; nothing else is changed.
-    a = logo.getchannel("A")
-    filled = [a.crop((0, y, logo.width, y + 1)).getbbox() is not None for y in range(logo.height)]
-    first = filled.index(True)
-    gap = next(y for y in range(first, logo.height) if not filled[y])
-    logo = logo.crop((0, 0, logo.width, gap))
-    left, top, right, bottom = logo.getchannel("A").getbbox()
-    pad = 6
-    logo = logo.crop((max(0, left - pad), max(0, top - pad), min(logo.width, right + pad), min(logo.height, bottom + pad)))
-    path = OUT / "logo-mvjc.webp"
-    logo.save(path, "WEBP", lossless=True, method=6)
-    print(f"  {'logo-mvjc.webp':28s} {logo.width}x{logo.height}  {path.stat().st_size // 1024} KB (lossless)")
-
-    # Smaller copy of the same logo for the loading screen (shown ~300px wide, so 640px covers 2x screens).
-    splash = logo.resize((640, round(640 * logo.height / logo.width)), Image.LANCZOS)
-    spath = OUT / "logo-splash.webp"
-    splash.save(spath, "WEBP", quality=90, method=6)
-    print(f"  {'logo-splash.webp':28s} {splash.width}x{splash.height}  {spath.stat().st_size // 1024} KB")
-
-    # Favicon: the M mark from the same file, cropped (left of the vertical divider), on a square canvas.
-    #   The divider is the first narrow run of filled columns in the upper half.
-    alpha = logo.getchannel("A")
-    band = range(logo.height // 5, logo.height // 2)
-    filled = [any(alpha.getpixel((x, y)) > 128 for y in band) for x in range(logo.width)]
-    runs, x = [], 0
-    while x < logo.width:
-        if filled[x]:
-            start = x
-            while x < logo.width and filled[x]:
-                x += 1
-            runs.append((start, x))
-        x += 1
-    divider = next(s for s, e in runs if e - s <= 14 and s > logo.width * 0.1)
-    mark = logo.crop((0, 0, divider - 10, logo.height))
-    ma = mark.getchannel("A")
-    rows = [ma.crop((0, y, mark.width, y + 1)).getbbox() is not None for y in range(mark.height)]
-    first = rows.index(True)
-    end = next((y for y in range(first, mark.height) if not rows[y]), mark.height)  # stop above any tagline
-    mark = mark.crop((0, first, mark.width, end))
-    mark = mark.crop(mark.getchannel("A").getbbox())
-    side = int(max(mark.size) * 1.12)
-    icon = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-    icon.paste(mark, ((side - mark.width) // 2, (side - mark.height) // 2), mark)
-    icon.resize((192, 192), Image.LANCZOS).save(ROOT / "public" / "favicon.png")
-    print("  favicon.png                  192x192 (M mark cropped from the original logo)")
-
-
-# 5. Sector desk photos (Unsplash originals in assets-src/sectors): 4:3 WebP for the Services page.
+# 3. Sector desk photos (Unsplash originals in assets-src/sectors): 4:3 WebP for the Services page.
 SECTOR_CROPS = {  # key: (x_bias, y_bias) so the subject stays in frame
     "food": (0.5, 0.5), "hospitality": (0.5, 0.55), "pharma": (0.5, 0.5), "cosmetics": (0.5, 0.5),
-    "real-estate": (0.5, 0.45), "manufacturing": (0.35, 0.5), "import-export": (0.55, 0.55),
+    "real-estate": (0.5, 0.45), "manufacturing": (0.5, 0.42), "import-export": (0.55, 0.55),
 }
+SECTOR_BRIGHT = {"manufacturing": 1.12, "food": 1.0}  # already dark photos: do not darken them further
+SECTOR_SRC = {"food": "dark/food.jpg"}  # the same dish photo as the Home page card (no people in it)
 
 
 def build_sectors():
     out = OUT / "sectors"
     out.mkdir(exist_ok=True)
     for key, (xb, yb) in SECTOR_CROPS.items():
-        im = Image.open(SRC / "sectors" / f"{key}.jpg").convert("RGB")
+        im = Image.open(SRC / SECTOR_SRC.get(key, f"sectors/{key}.jpg")).convert("RGB")
         im = crop_to_ratio(im, 4 / 3, y_bias=yb, x_bias=xb).resize((800, 600), Image.LANCZOS)
-        save_webp(im, f"sectors/{key}.webp", quality=76)
+        save_webp(grade_dark(im, sat=0.62, bright=SECTOR_BRIGHT.get(key, 0.74), contrast=1.06), f"sectors/{key}.webp", quality=76)
 
 
-# 6. Small pill image inside the "Every Licence..." headline: a hand signing documents (Unsplash).
-def build_inline():
-    im = Image.open(SRC / "documents.jpg").convert("RGB")
-    im = crop_to_ratio(im, 2.0, y_bias=0.45, x_bias=0.3).resize((400, 200), Image.LANCZOS)
-    save_webp(im, "pill-signing.webp", quality=80)
+# 4. Dark photos (Unsplash originals in assets-src/dark): the page heroes and the home page cards.
+#    Each one is graded the same way so they read as one set: less colour, darker, a touch warm.
+def grade_dark(im, sat=0.6, bright=0.9, contrast=1.05):
+    im = ImageEnhance.Color(im).enhance(sat)
+    im = ImageEnhance.Brightness(im).enhance(bright)
+    im = ImageEnhance.Contrast(im).enhance(contrast)
+    # Warm the blacks slightly towards the site's charcoal (#16110f).
+    return Image.blend(im, Image.new("RGB", im.size, (30, 22, 18)), 0.08)
+
+
+def save_set(im, base, widths, webp_q=74, avif_q=52):
+    for width in widths:
+        if width > im.width:
+            continue
+        sized = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
+        for ext, kind, q in (("webp", "WEBP", webp_q), ("avif", "AVIF", avif_q)):
+            path = OUT / f"{base}-{width}.{ext}"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            sized.save(path, kind, quality=q, **({"method": 6} if ext == "webp" else {}))
+            print(f"  {base}-{width}.{ext:5s} {sized.width}x{sized.height}  {path.stat().st_size // 1024} KB")
+
+
+# name: (source, ratio or None, x_bias, y_bias, widths, saturation, brightness, contrast)
+DARK = {
+    "hero/home": ("hero-statue", 3 / 2, 0.5, 0.5, (768, 1280, 1920), 0.7, 0.92, 1.06),
+    "hero/home-m": ("hero-statue", 3 / 5, 0.62, 0.5, (480, 828), 0.7, 0.92, 1.06),
+    "hero/about": ("library", 16 / 9, 0.5, 0.5, (768, 1280, 1920), 0.5, 0.7, 1.05),
+    "hero/services": ("gavel-book", 16 / 9, 0.6, 0.5, (768, 1280, 1920), 0.6, 0.8, 1.08),
+    "hero/contact": ("gavel-dark", 16 / 9, 0.3, 0.5, (768, 1280, 1920), 0.7, 1.1, 1.05),
+    "dark/gavel": ("gavel-gold", 4 / 3, 0.3, 0.6, (480, 960), 0.75, 1.0, 1.05),
+    "dark/food": ("food", 4 / 5, 0.5, 0.5, (480, 800), 0.6, 0.95, 1.05),
+    "dark/calculator": ("calculator", 3 / 2, 0.55, 0.5, (640, 1200), 0.1, 0.46, 1.1),
+    "dark/seal": ("seal", 1, 0.5, 0.5, (480, 800), 0.5, 0.46, 1.12),
+    "dark/building": ("building", 4 / 5, 0.5, 0.4, (480, 800), 0.35, 0.9, 1.08),
+    "dark/book": ("gavel-book", 1, 0.9, 0.5, (480, 960), 0.6, 0.85, 1.08),
+}
+
+
+def build_dark():
+    for base, (src, ratio, xb, yb, widths, sat, bright, contrast) in DARK.items():
+        im = Image.open(SRC / "dark" / f"{src}.jpg").convert("RGB")
+        if ratio:
+            im = crop_to_ratio(im, ratio, y_bias=yb, x_bias=xb)
+        save_set(grade_dark(im, sat, bright, contrast), base, widths)
 
 
 if __name__ == "__main__":
     print("Building images into", OUT)
-    build_logo()
-    build_statue()
-    # build_painting()  # Thomas Cole painting section was replaced; kept for reference
-    build_inline()
-    build_ascii_banner()
+    build_brand()
     build_sectors()
+    build_dark()

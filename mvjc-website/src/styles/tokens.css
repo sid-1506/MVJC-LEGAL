@@ -1,27 +1,77 @@
-/* MVJC: structure and palette follow the LexCore-style reference (warm cream, chocolate brown, bronze gold).
-   Headings use Gilroy when it is installed or self-hosted; otherwise Plus Jakarta Sans (closest free match).
-   To self-host Gilroy, put the .woff2 files in /public/fonts and add @font-face rules named "Gilroy" here. */
+/* MVJC Legal Consultancy design tokens.
+   The look: a warm paper page, near-black type in capitals, thin hairlines, flat boxes and dark,
+   moody photographs. The logo's gold and burgundy stay as small accents.
+   Fonts are self-hosted (Latin subset, public/fonts). Headings use Gilroy when it is installed or
+   self-hosted; otherwise Plus Jakarta Sans. To self-host Gilroy, put the .woff2 files in
+   /public/fonts and add @font-face rules named "Gilroy" here. */
+@font-face {
+  font-family: "DM Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cinzel"; font-style: normal; font-weight: 600 700; font-display: swap;
+  src: url("/fonts/cinzel-latin.woff2") format("woff2");
+}
+
 :root {
-  /* Palette */
-  --cream: #f6f0e6;        /* page background */
-  --cream-2: #fbf7f0;      /* raised surfaces */
-  --cream-3: #efe6d7;      /* alternate bands */
-  --brown: #4a3212;        /* primary: buttons, headings, footer */
-  --brown-2: #36240c;      /* deeper brown for hovers and the footer base */
-  --gold: #a8865a;         /* accent: lines, icons, dots */
-  --gold-light: #c9ab7e;   /* accent on dark backgrounds */
-  --gold-text: #86683f;    /* accent used as small text on cream (AA contrast) */
-  --warm-grey: #8c8478;    /* secondary text, large sizes */
-  --muted: #6f675b;        /* secondary text, small sizes (AA contrast on cream) */
-  --dim: #d3c9b9;          /* statement words before they light up */
-  --line: #e2d7c5;
-  --line-strong: #cbbda6;
-  --on-dark: #e9dfcf;      /* body text on brown */
+  /* Paper (light) */
+  --cream: #f1ece5;          /* page background */
+  --cream-2: #f8f5f0;        /* raised panels, form */
+  --cream-3: #e6dfd5;        /* alternate sections */
+
+  /* Ink and charcoal (dark) */
+  --ink: #16110f;            /* headings, text, primary buttons */
+  --char-900: #0c0a09;       /* footer base, loading screen */
+  --char-800: #141110;       /* dark sections and dark cards */
+  --char-700: #1d1917;
+  --char-600: #272220;       /* cards on dark sections */
+  --char-500: #3a3330;       /* borders on dark */
+
+  /* Logo colours, used as accents */
+  --burgundy: #4a1420;       /* stamp ink, "Most requested" tag */
+  --logo-gold: #c9a46a;      /* gold on dark, call button */
+  --matte-gold: #ae8c62;     /* doodle strokes and fine lines on paper (never text) */
+  --gold-text: #7b5e36;      /* small gold text on paper (AA) */
+
+  /* Text */
+  --text-muted: #6a6259;     /* secondary text */
+  --text-soft: #8a8279;      /* large secondary text, field underlines (3:1) */
+  --text-dim: #cfc7bb;       /* faded words before they light up */
+  --on-dark: #e4dcd0;        /* body text on dark */
+  --on-dark-muted: #b3aa9e;  /* secondary text on dark */
+  --footer-link: #f1ece5;
+
+  /* Lines and status */
+  --line: #d9d1c5;
+  --line-strong: #bfb5a6;
+  --line-dark: rgba(228, 220, 208, 0.22);  /* hairlines on dark */
+  --success: #3f6b33;
+  --error: #b42318;
 
   /* Type */
   --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --font-head: "Gilroy", "Plus Jakarta Sans", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-brand: "Cinzel", "Trajan Pro", "Times New Roman", serif;
 
-  --max: 1180px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Layout: mobile first (360px), then 768 / 1024 / 1280 */
+  --max: 1360px;
+  --pad: 20px;               /* page gutter */
+  --section: 72px;           /* vertical section padding */
+  --header-h: 64px;
+  --bar-h: 0px;              /* height of the fixed Call / WhatsApp bar (mobile only) */
+  --radius: 0px;
+}
+
+@media (min-width: 768px) {
+  :root { --pad: 32px; --section: 96px; }
+}
+@media (min-width: 1024px) {
+  :root { --pad: 48px; --section: 120px; --header-h: 84px; }
+}
+@media (min-width: 1280px) {
+  :root { --pad: 56px; }
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 296" width="296" height="296">
+  <title>MVJC Legal Consultancy</title>
+  
+  <g transform="translate(48,28)">
+    <path d="M100 16 C122 30 150 34 178 28 L178 118 C178 168 146 204 100 226 C54 204 22 168 22 118 L22 28 C50 34 78 30 100 16 Z" fill="none" stroke="#C9A46A" stroke-width="8" stroke-linejoin="round"/>
+    <g transform="translate(100 122) scale(1.12) translate(-100 -122)">
+    <path d="M100 56 L144 76 L56 76 Z" fill="#C9A46A"/>
+    <rect x="58" y="81" width="84" height="8" fill="#C9A46A"/>
+    <path d="M66 93 H134 C134 99 129 101 125 101 H75 C71 101 66 99 66 93 Z" fill="#C9A46A"/>
+    <rect x="74" y="106" width="10" height="56" fill="#C9A46A"/>
+    <rect x="95" y="106" width="10" height="56" fill="#C9A46A"/>
+    <rect x="116" y="106" width="10" height="56" fill="#C9A46A"/>
+    <rect x="68" y="167" width="64" height="7" fill="#C9A46A"/>
+    <rect x="60" y="178" width="80" height="7" fill="#C9A46A"/>
+    </g>
+  </g>
+</svg>

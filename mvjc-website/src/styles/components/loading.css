@@ -1,0 +1,51 @@
+/* Loading screen (components/layout/LoadingScreen.jsx). Shown once per session; index.html
+   paints the plain cover before React mounts. The page is rendered underneath the whole time. */
+.lx-loading {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+  color: var(--on-dark);
+  background: radial-gradient(80% 60% at 50% 42%, #221c19, rgba(34, 28, 25, 0) 70%), #0c0a09;
+  transition: transform 480ms var(--ease-in-out);
+  will-change: transform; overscroll-behavior: contain; touch-action: none;
+}
+.lx-loading.is-lifting { transform: translateY(-100%); }
+.lx-loading-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; width: min(100% - 56px, 320px); }
+
+/* The certificate rises from behind an edge. Only the bottom edge is clipped, and the clip is
+   released once it has risen so the stamp can drop from above without being cut. */
+.lx-cert-mask { width: 100%; animation: lx-cert-clip 700ms linear both; }
+@keyframes lx-cert-clip {
+  0%, 98% { clip-path: inset(-120px -120px 0 -120px); }
+  100% { clip-path: inset(-320px); }
+}
+.lx-cert {
+  position: relative; padding: 26px 24px 18px; color: var(--ink);
+  background: var(--cream); outline: 1px solid var(--matte-gold); outline-offset: -7px;
+  animation: lx-cert-rise 680ms var(--ease-out) both;
+}
+@keyframes lx-cert-rise { from { transform: translateY(104%); } to { transform: none; } }
+.lx-cert-title { margin: 0; font-family: var(--font-brand); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+.lx-cert-rule { display: block; width: 44px; height: 1px; margin: 10px auto 16px; background: var(--matte-gold); }
+.lx-cert-line { display: block; height: 5px; margin: 0 0 9px; background: var(--line); transform-origin: left center; animation: lx-cert-line 520ms var(--ease-out) both; }
+.lx-cert-line:nth-of-type(2) { animation-delay: 300ms; }
+.lx-cert-line:nth-of-type(3) { animation-delay: 380ms; }
+.lx-cert-line:nth-of-type(4) { animation-delay: 460ms; }
+@keyframes lx-cert-line { from { transform: scaleX(0); } to { transform: none; } }
+.lx-cert-foot { position: relative; height: 92px; margin-top: 14px; }
+.lx-cert-sign { position: absolute; left: 0; bottom: 6px; width: 104px; height: auto; color: var(--ink); }
+.lx-cert-sign path { stroke-dasharray: 1 1.5; stroke-dashoffset: 1.02; animation: lx-draw 640ms var(--ease-in-out) 560ms both; }
+.lx-cert-sign path + path { animation-duration: 300ms; animation-delay: 480ms; }
+/* The stamp stays on the paper: burgundy ink would vanish against the burgundy screen. */
+.lx-cert-stamp { position: absolute; right: -4px; bottom: -4px; }
+
+.lx-loading-count { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 12px 0 0; }
+.lx-loading-count .lx-num { font-family: var(--font-head); font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; color: var(--logo-gold); min-width: 4ch; text-align: center; }
+.lx-loading-label { font-size: 0.85rem; color: var(--on-dark); }
+.lx-loading-logo { width: 190px; height: auto; margin-top: -8px; opacity: 0; transform: translateY(8px); transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+.lx-loading-logo.is-in { opacity: 1; transform: none; }
+
+/* Lazy route placeholder: keeps the page height so the footer does not jump. */
+.lx-route-wait { min-height: 100vh; }
+
+@media (min-width: 768px) {
+  .lx-loading-inner { width: 340px; }
+}

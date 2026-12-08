@@ -1,21 +1,128 @@
-/* Scroll reveal (shared component) */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.lx-rise { animation: lxRise 0.9s var(--ease) both; }
+/* Motion language (calm, precise, premium). Imported last so the reduced-motion rules win.
+   Only transform, opacity and clip-path are animated (plus stroke-dashoffset for doodles);
+   colour and shadow change only on hover and press. Nothing loops except the marquee and the
+   gentle WhatsApp ring. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* reveals and entrances (default) */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* moving between two states */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);       /* exits only */
+  --ease-spring: var(--ease-out);                 /* popup, stamp landing, button release */
 
-/* Hold the hero's entrance animations until the loading screen has gone. */
-html.is-loading .lx-rise, html.is-loading .lx-statue, html.is-loading .lx-frame, html.is-loading .lx-bigword { animation-play-state: paused; }
+  --dur-micro: 160ms;        /* hover, press, focus */
+  --dur-ui: 320ms;           /* dropdowns, accordions, popup */
+  --dur-ui-exit: 224ms;      /* exits run about 30% faster */
+  --dur-reveal: 720ms;       /* section reveals */
+  --dur-hero: 1100ms;        /* hero headline, large images */
+  --dur-draw: 900ms;         /* doodle strokes */
+  --stagger: 70ms;           /* between items in a group */
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* Gentle spring, about 4.5% overshoot. */
+    --ease-spring: linear(0, 0.076 4.5%, 0.245 9.1%, 0.441 13.6%, 0.625 18.2%, 0.777 22.7%, 0.891 27.3%, 0.969 31.8%, 1.015 36.4%, 1.038 40.9%, 1.046 45.5%, 1.044 50%, 1.036 54.5%, 1.027 59.1%, 1.019 63.6%, 1.011 68.2%, 1.006 72.7%, 1.002 77.3%, 1 81.8%, 1);
+  }
+}
 
-@keyframes lxRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes lxFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes lxSpin { to { transform: rotate(360deg); } }
+/* 1. Masked line reveal (headings). SplitLines wraps each word in a mask; --l is its line number. */
+.lx-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.lx-word > span { display: inline-block; transform: translateY(112%); transition: transform var(--dur-reveal) var(--ease-out); transition-delay: calc(var(--l, 0) * var(--stagger) + var(--d, 0ms)); }
+.is-in .lx-word > span, .lx-word.is-in > span { transform: none; }
 
+/* 2. Soft fade-up (content). --i staggers items in a group. */
+.lx-fade {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger) + var(--d, 0ms));
+}
+.is-in .lx-fade, .lx-fade.is-in { opacity: 1; transform: none; }
+/* Cards that fade in and also lift on hover. The lift uses `translate`, so it never waits for
+   the reveal's stagger delay. */
+.lx-fade.lx-redraw {
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out), translate var(--dur-ui) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger) + var(--d, 0ms)), calc(var(--i, 0) * var(--stagger) + var(--d, 0ms)), 0ms, 0ms;
+}
+@media (hover: hover) {
+  .lx-fade.lx-redraw:hover { translate: 0 -4px; }
+  .lx-fade.lx-pillar:hover { translate: none; }
+}
+
+/* 4. Image scale-settle: wipe up from the bottom while the image settles from 1.08 to 1. */
+.lx-settle { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path var(--dur-hero) var(--ease-out); transition-delay: var(--d, 0ms); }
+.lx-settle > img, .lx-settle > picture > img { transform: scale(1.08); transition: transform var(--dur-hero) var(--ease-out); transition-delay: var(--d, 0ms); }
+.is-in .lx-settle, .lx-settle.is-in { clip-path: inset(0 0 0 0); }
+.is-in .lx-settle > img, .lx-settle.is-in > img, .is-in .lx-settle > picture > img, .lx-settle.is-in > picture > img { transform: none; }
+
+/* The logo's divider drawing across. */
+.lx-rule-draw { transform: scaleX(0); transition: transform var(--dur-reveal) var(--ease-out); transition-delay: var(--d, 0ms); }
+.is-in .lx-rule-draw, .lx-rule-draw.is-in { transform: none; }
+
+/* Doodle strokes draw once on entering the viewport, and redraw when their card is hovered. */
+.lx-doodle path, .lx-doodle circle { stroke-dasharray: 1 1.5; stroke-dashoffset: 1.02; transition: stroke-dashoffset var(--dur-draw) var(--ease-out); transition-delay: var(--d, 0ms); }
+.is-in .lx-doodle path, .lx-doodle.is-in path, .is-in .lx-doodle circle, .lx-doodle.is-in circle, .lx-doodle.is-static path, .lx-doodle.is-static circle { stroke-dashoffset: 0; }
+@media (hover: hover) {
+  .lx-redraw:hover .lx-doodle path, .lx-redraw:hover .lx-doodle circle { animation: lx-draw var(--dur-draw) var(--ease-out); }
+}
+@keyframes lx-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+
+/* 7. Gold light sweep, once. On text: a lighter copy of the glyphs shown through a moving slanted window. */
+.lx-sweep-text { position: relative; }
+.lx-sweep-text::after {
+  content: attr(data-text); position: absolute; inset: 0; color: #f6e2b8; pointer-events: none;
+  clip-path: polygon(-45% 0, -20% 0, -32% 100%, -57% 100%);
+}
+.lx-sweep-text.is-sweeping::after, .is-sweeping > .lx-sweep-text::after { animation: lx-sweep-text 1100ms var(--ease-in-out) 1 both; }
+@keyframes lx-sweep-text {
+  from { clip-path: polygon(-45% 0, -20% 0, -32% 100%, -57% 100%); }
+  to { clip-path: polygon(132% 0, 157% 0, 145% 100%, 120% 100%); }
+}
+/* On images: a highlight band moved by transform inside a mask of the same file. */
+.lx-sweep-mask { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask: var(--sweep-src) center / contain no-repeat; mask: var(--sweep-src) center / contain no-repeat; }
+.lx-sweep-mask::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(255, 244, 220, 0) 38%, rgba(255, 244, 220, 0.9) 50%, rgba(255, 244, 220, 0) 62%);
+  transform: translateX(-100%);
+}
+@keyframes lx-sweep-x { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* Page-load choreography. Hero pieces rest in their final state, so the page is painted under the
+   loading screen (no LCP penalty); html.is-ready starts the entrance. Order: header, logo sweep,
+   headline lines, subline, CTA, image. */
+html.is-ready .lx-enter { animation: lx-enter-fade var(--dur-reveal) var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+html.is-ready .lx-enter-line > span { display: inline-block; animation: lx-enter-line var(--dur-hero) var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+html.is-ready .lx-enter-wipe { animation: lx-enter-wipe var(--dur-hero) var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+html.is-ready .lx-enter-wipe > picture > img { animation: lx-enter-settle var(--dur-hero) var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+html.is-ready .lx-enter-photo > img { animation: lx-enter-settle 1600ms var(--ease-out) backwards; }
+html.is-ready .lx-enter-header { animation: lx-enter-opacity 200ms var(--ease-out) backwards; }
+html.is-ready .lx-enter-sweep::before { animation: lx-sweep-x 1100ms var(--ease-in-out) 200ms 1 both; }
+.lx-enter-line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+@keyframes lx-enter-fade { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes lx-enter-opacity { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lx-enter-line { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes lx-enter-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lx-enter-settle { from { transform: scale(1.08); } to { transform: none; } }
+/* 3. Focus-in blur for large headings, desktop only. */
+@media (min-width: 1024px) {
+  html.is-ready .lx-enter-line > span { animation-name: lx-enter-line-focus; }
+  @keyframes lx-enter-line-focus { from { transform: translateY(112%); opacity: 0; filter: blur(8px); } to { transform: none; opacity: 1; filter: blur(0); } }
+}
+
+/* Route change: 240ms cross-fade. */
+.lx-route { animation: lx-enter-opacity 240ms var(--ease-out) backwards; }
+.lx-route.is-leaving { animation: lx-route-out 110ms var(--ease-in) both; }
+@keyframes lx-route-out { to { opacity: 0; } }
+
+/* Pause time-based motion while the tab is hidden. */
+html.is-hidden *, html.is-hidden *::before, html.is-hidden *::after { animation-play-state: paused !important; }
+
+/* Reduced motion: final states, no movement. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .lx-rise, .lx-statue, .lx-frame, .lx-bigword { animation: none; }
-  .lx-menu, .lx-menu.is-open, .lx-menu-links li, .lx-menu-foot, .lx-bars span { transition: none !important; }
-  .lx-menu { transform: none; }
-  .lx-badge-ring { animation: none; }
-  .lx-statement-text span, .lx-btn span { transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+  }
+  .lx-word > span, .lx-fade, .lx-settle > img, .lx-settle > picture > img, .lx-rule-draw { opacity: 1; transform: none; }
+  .lx-settle { clip-path: none; }
+  .lx-doodle path, .lx-doodle circle { stroke-dashoffset: 0; }
+  .lx-sweep-text::after, .lx-sweep-mask { display: none; }
 }

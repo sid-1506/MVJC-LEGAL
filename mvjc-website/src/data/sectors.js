@@ -1,8 +1,7 @@
 // Copy from the team brief (Sections 1 to 3). Keep the wording consistent with
 // Section 8: consultancy language only, never "legal services".
 
-// Sector desks (Services page). `detail` and `tags` repeat the "Sector Licensing" group in
-// services.js in a shorter form; `img` is a realistic photo (sources in public/images/CREDITS.txt).
+// Sector desks (Services page). `img` is a realistic photo (sources in public/images/CREDITS.txt).
 export const SECTORS = [
   { name: "Food & restaurants", note: "FSSAI, health/trade licence, fire NOC",
     detail: "FSSAI registration and licence, health/trade licence, fire NOC and related approvals.",
@@ -16,7 +15,7 @@ export const SECTORS = [
     detail: "Drug licence (retail/wholesale) and healthcare-establishment approvals.",
     tags: ["Drug licence", "Retail / wholesale", "Healthcare"], img: "pharma",
     alt: "Blister packs of tablets and capsules" },
-  { name: "Cosmetics brands", note: "Manufacturing, import and packaging registrations",
+  { name: "Cosmetics", note: "Manufacturing, import and packaging registrations",
     detail: "Cosmetic manufacturing and import registrations, packaging-law registration.",
     tags: ["Manufacturing", "Import", "Packaging"], img: "cosmetics",
     alt: "Makeup brushes, lipstick and compact on a beige surface" },

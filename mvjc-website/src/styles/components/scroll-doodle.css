@@ -1,0 +1,35 @@
+/* Global scroll doodle (components/layout/ScrollDoodle.jsx). One thin hand-drawn line down the
+   page margins, z-index 1: above section backgrounds, below every .lx-container (z-index 2). */
+.lx-sd { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; contain: layout style; }
+.lx-sd-svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; will-change: transform; }
+.lx-sd-svg path { stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.lx-sd.is-mobile .lx-sd-svg path { stroke-width: 1.2; opacity: 0.75; }
+
+/* Checkpoint doodles: a small medallion on the line that draws in as the line arrives. */
+.lx-sd-mark {
+  position: absolute; left: 0; top: 0; color: var(--gold-text);
+  opacity: 0; transition: opacity var(--dur-ui) var(--ease-out);
+}
+.lx-sd-mark::before {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  background: var(--cream); border: 1px solid var(--matte-gold);
+}
+.lx-sd-mark .lx-doodle { position: relative; width: 100%; height: 100%; }
+.lx-sd-mark.is-in { opacity: 1; }
+.lx-sd-mark.is-dark { color: var(--logo-gold); }
+.lx-sd-mark.is-dark::before { background: var(--char-800); border-color: var(--logo-gold); }
+.lx-sd.is-mobile .lx-sd-mark::before { inset: -5px; }
+
+/* The pen: its nib is the bottom-left corner of the drawing, which rides on the line's tip. */
+.lx-sd-pen {
+  position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -25.9px 0 0 -2.1px;
+  transform-origin: 2.1px 25.9px; opacity: 0; color: var(--gold-text);
+  transition: opacity var(--dur-micro) var(--ease-out); will-change: transform;
+}
+.lx-sd-pen svg { width: 100%; height: 100%; }
+.lx-sd-pen path:first-child { fill: var(--cream); }
+.lx-sd.is-mobile .lx-sd-pen { width: 20px; height: 20px; margin: -18.5px 0 0 -1.5px; transform-origin: 1.5px 18.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-sd-pen { display: none; }
+}

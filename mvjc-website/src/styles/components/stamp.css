@@ -1,0 +1,39 @@
+/* Registered stamp (components/ui/RegisteredStamp.jsx) */
+.lx-stamp { position: relative; display: inline-block; flex: none; color: var(--burgundy); transform: rotate(-12deg); }
+.lx-stamp-gold { color: var(--logo-gold); }
+.lx-stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.lx-stamp-ring { font-family: var(--font-brand); font-weight: 600; font-size: 11.5px; letter-spacing: 0.04em; }
+.lx-stamp-band { font-family: var(--font-brand); font-weight: 700; }
+.lx-stamp-splash { fill: currentColor; opacity: 0.85; }
+.lx-stamp-shine { opacity: 0; mix-blend-mode: normal; }
+.lx-stamp-gold .lx-stamp-shine { opacity: 0; }
+
+/* Waiting: above the page, invisible. */
+.lx-stamp[data-landed="false"],
+html.has-doodle [data-doodle-stamp]:not([data-reached]) .lx-stamp:not([data-landed]) { opacity: 0; transform: translateY(-36px) scale(2.4) rotate(-12deg); }
+.lx-stamp[data-landed="false"] .lx-stamp-splash,
+html.has-doodle [data-doodle-stamp]:not([data-reached]) .lx-stamp:not([data-landed]) .lx-stamp-splash { opacity: 0; }
+
+/* Landing: drops from scale 2.4, settles with the spring; splash and sweep follow the impact. */
+.lx-stamp[data-landed="true"],
+[data-doodle-stamp][data-reached] .lx-stamp:not([data-landed]) { animation: lx-stamp-land 460ms var(--ease-spring) both; }
+.lx-stamp[data-landed="true"] .lx-stamp-splash,
+[data-doodle-stamp][data-reached] .lx-stamp:not([data-landed]) .lx-stamp-splash { animation: lx-stamp-splash 320ms var(--ease-out) 200ms both; transform-origin: center; }
+.lx-stamp[data-landed="true"] .lx-stamp-shine,
+[data-doodle-stamp][data-reached] .lx-stamp:not([data-landed]) .lx-stamp-shine { animation: lx-stamp-shine 1000ms var(--ease-in-out) 420ms 1 both; }
+
+@keyframes lx-stamp-land {
+  from { opacity: 0; transform: translateY(-36px) scale(2.4) rotate(-12deg); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: rotate(-12deg); }
+}
+@keyframes lx-stamp-splash { from { opacity: 0; transform: scale(0.7); } to { opacity: 0.85; transform: none; } }
+@keyframes lx-stamp-shine {
+  from { opacity: 1; transform: skewX(-18deg) translateX(0); }
+  to { opacity: 1; transform: skewX(-18deg) translateX(300px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-stamp, .lx-stamp[data-landed="false"], html.has-doodle [data-doodle-stamp]:not([data-reached]) .lx-stamp:not([data-landed]) { opacity: 1; transform: rotate(-12deg); }
+  .lx-stamp .lx-stamp-splash { opacity: 0.85 !important; }
+  .lx-stamp-shine { display: none; }
+}
