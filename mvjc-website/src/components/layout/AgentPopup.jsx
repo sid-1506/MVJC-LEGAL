@@ -4,15 +4,18 @@ import { NEEDS, checkEnquiry } from "@shared/enquiry.js";
 import { getAppState, useAppState } from "@/lib/app-state.js";
 import Logo from "@/components/ui/Logo.jsx";
 import RegisteredStamp from "@/components/ui/RegisteredStamp.jsx";
-import { Arrow, CloseIcon } from "@/components/ui/Icons.jsx";
+import { Arrow, ChevronDown, CloseIcon } from "@/components/ui/Icons.jsx";
 
-// Chat-style callback card from an MVJC consultant.
+// Callback card from an MVJC consultant: a dark hairline card, like the question box in the hero.
+// Wide screens: the card opens with its short form. Phones: it opens as a small note above the
+// Call / WhatsApp bar with one button; the form unfolds only when the visitor asks for it.
 // Timing (src/config/site.js, POPUP_INTERVAL_MS): it opens 15s after the loading screen
 // finishes and again 15s after each close. The countdown pauses while the tab is hidden, while
 // any form field is focused, while the health check is part-way through, and while the mobile
 // menu is open. After a successful submission it never opens again (localStorage).
 const EMPTY = { name: "", phone: "", need: "", consent: false };
 const TICK = 500;
+const PHONE_QUERY = "(max-width: 767px)";
 
 const alreadySubmitted = () => {
   try {
@@ -28,6 +31,7 @@ export default function AgentPopup() {
   const { ready } = useAppState();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [mode, setMode] = useState("full"); // full (wide screens) | teaser (phone, small note) | expanded (phone, form open)
   const [typing, setTyping] = useState(true);
   const [finished, setFinished] = useState(alreadySubmitted);
   const [form, setForm] = useState(EMPTY);
@@ -52,6 +56,7 @@ export default function AgentPopup() {
       if (remaining <= 0) {
         clearInterval(timer);
         returnFocus.current = document.activeElement;
+        setMode(window.matchMedia(PHONE_QUERY).matches ? "teaser" : "full");
         setTyping(true);
         setOpen(true);
       }
@@ -78,6 +83,11 @@ export default function AgentPopup() {
       if (back && document.contains(back) && back !== document.body) back.focus({ preventScroll: true });
     }, 230);
   }, [status.state]);
+
+  // Phone: once the form has unfolded, put the cursor in its first field.
+  useEffect(() => {
+    if (mode === "expanded") dialogRef.current?.querySelector('[name="name"]')?.focus({ preventScroll: true });
+  }, [mode]);
 
   // Esc closes.
   useEffect(() => {
@@ -124,6 +134,7 @@ export default function AgentPopup() {
 
   if (!open) return null;
   const done = status.state === "done";
+  const teaser = mode === "teaser";
   const field = (name) => ({
     name,
     id: `${id}-${name}`,
@@ -135,13 +146,14 @@ export default function AgentPopup() {
   return (
     <div
       ref={dialogRef}
-      className={`lx-popup ${closing ? "is-closing" : ""}`}
+      className={`lx-popup lx-on-dark is-${mode} ${closing ? "is-closing" : ""}`}
       role="dialog"
       aria-modal="false"
       aria-labelledby={`${id}-title`}
+      aria-describedby={done ? undefined : `${id}-msg`}
       tabIndex={-1}
     >
-      <header className="lx-popup-head lx-on-dark">
+      <div className="lx-popup-head">
         <span className="lx-popup-avatar">
           <Logo variant="icon-gold" decorative />
           <span className="lx-popup-online" aria-hidden="true" />
@@ -153,58 +165,68 @@ export default function AgentPopup() {
         <button type="button" className="lx-popup-close" onClick={close} aria-label="Close chat">
           <CloseIcon />
         </button>
-      </header>
+      </div>
 
       <div className="lx-popup-body">
         {done ? (
           <div className="lx-popup-done" role="status">
-            <RegisteredStamp text="ENQUIRY RECEIVED ✓" size={128} landed />
+            <RegisteredStamp text="ENQUIRY RECEIVED ✓" size={128} tone="gold" landed />
             <p>{status.message}</p>
             <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={close}>Close</button>
           </div>
         ) : (
           <>
-            <div className="lx-popup-msg" aria-live="polite">
-              {typing ? (
-                <span className="lx-typing"><span className="sr-only">Typing</span><i /><i /><i /></span>
-              ) : (
-                <p>{POPUP.message}</p>
-              )}
+            {/* The message keeps its place while the dots show, so the card never changes height. */}
+            <div className="lx-popup-msg">
+              <p id={`${id}-msg`} className={typing ? "is-waiting" : ""}>{POPUP.message}</p>
+              {typing && <span className="lx-typing" aria-hidden="true"><i /><i /><i /></span>}
             </div>
 
-            {!typing && (
-              <form className="lx-popup-form" onSubmit={submit} noValidate>
-                <label className="lx-field">
-                  <span>Your name</span>
-                  <input {...field("name")} value={form.name} onChange={update} autoComplete="name" required />
-                  {error("name")}
-                </label>
-                <label className="lx-field">
-                  <span>Mobile number</span>
-                  <input {...field("phone")} type="tel" inputMode="numeric" placeholder="10-digit mobile number" value={form.phone} onChange={update} autoComplete="tel-national" required />
-                  {error("phone")}
-                </label>
-                <label className="lx-field">
-                  <span>Service</span>
-                  <select {...field("need")} value={form.need} onChange={update} required>
-                    <option value="">Select a service</option>
-                    {NEEDS.map((o) => (
-                      <option key={o}>{o}</option>
-                    ))}
-                  </select>
-                  {error("need")}
-                </label>
-                <label className="lx-consent">
-                  <input type="checkbox" {...field("consent")} checked={form.consent} onChange={update} />
-                  <span>I agree that {SITE.shortName} may call or message me about this enquiry.</span>
-                </label>
-                {error("consent")}
-                <button className="lx-btn lx-popup-send" type="submit" disabled={status.state === "sending"}>
-                  {status.state === "sending" ? "Sending…" : <>Request a call back <Arrow /></>}
-                </button>
-                {status.state === "error" && <p className="lx-status is-error" role="alert">{status.message}</p>}
-              </form>
+            {mode !== "full" && (
+              <div className="lx-popup-fold lx-popup-cta" {...(teaser ? {} : { inert: "" })}>
+                <div>
+                  <button type="button" className="lx-btn lx-btn-gold lx-popup-open" onClick={() => setMode("expanded")} aria-expanded={!teaser} aria-controls={`${id}-panel`}>
+                    Fill the form <ChevronDown className="lx-popup-open-icon" />
+                  </button>
+                </div>
+              </div>
             )}
+
+            <div id={`${id}-panel`} className="lx-popup-fold lx-popup-panel" {...(teaser ? { inert: "" } : {})}>
+              <div>
+                <form className="lx-popup-form" onSubmit={submit} noValidate>
+                  <label className="lx-field">
+                    <span>Your name</span>
+                    <input {...field("name")} value={form.name} onChange={update} autoComplete="name" required />
+                    {error("name")}
+                  </label>
+                  <label className="lx-field">
+                    <span>Mobile number</span>
+                    <input {...field("phone")} type="tel" inputMode="numeric" placeholder="10-digit mobile number" value={form.phone} onChange={update} autoComplete="tel-national" required />
+                    {error("phone")}
+                  </label>
+                  <label className="lx-field">
+                    <span>Service</span>
+                    <select {...field("need")} value={form.need} onChange={update} required>
+                      <option value="">Select a service</option>
+                      {NEEDS.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </select>
+                    {error("need")}
+                  </label>
+                  <label className="lx-consent">
+                    <input type="checkbox" {...field("consent")} checked={form.consent} onChange={update} />
+                    <span>I agree that {SITE.shortName} may call or message me about this enquiry.</span>
+                  </label>
+                  {error("consent")}
+                  <button className="lx-btn lx-btn-gold lx-popup-send" type="submit" disabled={status.state === "sending"}>
+                    {status.state === "sending" ? "Sending…" : <>Request a call back <Arrow /></>}
+                  </button>
+                  {status.state === "error" && <p className="lx-status is-error" role="alert">{status.message}</p>}
+                </form>
+              </div>
+            </div>
           </>
         )}
       </div>

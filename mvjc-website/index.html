@@ -17,15 +17,15 @@
          would re-wrap and push content down if it arrived late. -->
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Loading screen. Decided before first paint: once per browser session, never with reduced
+    <!-- Loading screen. Decided before first paint: on every full page load, never with reduced
          motion. html.is-loading shows a plain charcoal cover until the app takes over
-         (src/components/layout/LoadingScreen.jsx); html.is-ready starts the page-load motion. -->
+         (src/components/layout/LoadingScreen.jsx); html.is-ready starts the page-load motion.
+         Moving between pages inside the site does not reload, so it does not show again. -->
     <script>
       (function () {
-        var html = document.documentElement, seen = false, reduce = false;
-        try { seen = sessionStorage.getItem("mvjc:loaded") === "1"; } catch (e) {}
+        var html = document.documentElement, reduce = false;
         try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-        html.classList.add(seen || reduce ? "is-ready" : "is-loading");
+        html.classList.add(reduce ? "is-ready" : "is-loading");
       })();
     </script>
     <style>

@@ -42,8 +42,8 @@ export const POPUP = {
   storageKey: "mvjc:popup-submitted", // localStorage: set after a successful submission, the popup then stops for good
 };
 
-// Loading screen: shown once per browser session.
-export const LOADING = { storageKey: "mvjc:loaded", totalMs: 2500 };
+// Loading screen: shown each time the site is opened or refreshed (not when moving between its pages).
+export const LOADING = { totalMs: 2300 }; // logo 0.8s, stamp 1s, then the screen lifts
 
 // Every service the client offers. `icon` is a doodle name (src/components/ui/Doodle.jsx).
 // `highlighted` groups get a "Most requested" tag. `whatsapp` is that service's own message.
