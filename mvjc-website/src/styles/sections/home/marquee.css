@@ -1,0 +1,24 @@
+/* Trust words marquee: slow, steady, pauses on hover; the edges fade out. Full-bleed, so it has
+   its own background and sits above the scroll doodle. */
+.lx-marquee { position: relative; z-index: 2; overflow: hidden; padding: 16px 0; background: var(--cream); border-block: 1px solid var(--line-strong); }
+.lx-marquee::before, .lx-marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 12%; max-width: 140px; pointer-events: none; }
+.lx-marquee::before { left: 0; background: linear-gradient(90deg, var(--cream), rgba(241, 236, 229, 0)); }
+.lx-marquee::after { right: 0; background: linear-gradient(270deg, var(--cream), rgba(241, 236, 229, 0)); }
+.lx-marquee-track { display: flex; width: max-content; animation: lx-marquee 44s linear infinite; will-change: transform; }
+.lx-marquee-row { display: flex; flex: none; }
+.lx-marquee-row li {
+  display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap;
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink);
+}
+.lx-marquee-dot { margin: 0 1.6em; color: var(--text-soft); }
+@keyframes lx-marquee { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: hover) {
+  .lx-marquee:hover .lx-marquee-track { animation-play-state: paused; }
+}
+@media (min-width: 1024px) {
+  .lx-marquee { padding: 20px 0; }
+  .lx-marquee-row li { font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-marquee-track { animation: none; }
+}

@@ -1,34 +1,75 @@
-Image sources for the MVJC website. Originals are kept in /assets-src; the WebP files here
-are made from them by `python3 scripts/build-images.py` (needs Pillow).
+Image sources for the MVJC website.
 
-lady-justice.webp  (Home hero)
-  Photo of a bronze Lady Justice statuette, from Unsplash:
-  https://images.unsplash.com/photo-1589829545856-d10d557cf95f
-  Unsplash License: free for commercial use, attribution not required (https://unsplash.com/license).
-  Background removed on macOS with Apple Vision (scripts/remove-bg.swift), warmed to a bronze tone.
-  Before launch, open the photo's Unsplash page and confirm the photographer and licence.
+Originals are kept in /assets-src. The AVIF and WebP files in this folder are made from them by
+`python3 scripts/build-images.py` (needs Pillow), which crops each photo and grades it darker so
+the set looks like one series.
 
-pill-signing.webp  (small photo inside the Home "Every Licence..." headline)
-  Hand signing documents, from Unsplash, Unsplash License:
-  https://images.unsplash.com/photo-1450101499163-c8848c66ca85
+Every photograph below was found through an Unsplash search limited to free photos
+(`license=free`) and downloaded from images.unsplash.com. The Unsplash License allows free
+commercial use and does not require attribution (https://unsplash.com/license).
+Before launch, open each address below, confirm the photo is still offered under that licence,
+and note the photographer. No photograph features a person (the hospitality photo has one small
+distant figure beside the pool).
 
-ascii-banner-desktop.webp, ascii-banner-mobile.webp  (footer banner)
-  Giovanni Paolo Panini, "St Sibyl's Sermon in Roman Ruins with the Statue of Apollo", 1740s, oil on canvas.
-  Public domain.
-  https://commons.wikimedia.org/wiki/File:Giovanni_Paolo_Pannini_-_St_Sibyl%27s_Sermon_in_Roman_Ruins_with_the_Statue_of_Apollo,_1740s.jpg
-  Converted to coloured ASCII characters by scripts/build-images.py.
+hero/home-*, hero/home-m-*  (Home, title photo; "-m" is the upright crop for phones)
+  Bronze Lady Justice statue. Photo by Sasun Bughdaryan.
+  https://images.unsplash.com/photo-1768839722927-df0ef3188f6d
+  Original: assets-src/dark/hero-statue.jpg
 
-logo-mvjc.webp, ../favicon.png  (header, footer, browser tab)
-  The client's own logo file (brand/mvjc-logo-original.jpg in the workspace) (copy in assets-src/logo-original.jpg), not redrawn.
-  Only change: the white background made transparent (exact colour-to-alpha), outer white trimmed.
-  The favicon is the M mark cropped from the same file.
+hero/about-*  (About, title photo)
+  Shelves of old books in a library.
+  https://images.unsplash.com/photo-1535905748047-14b2415c77d5
+  Original: assets-src/dark/library.jpg
 
-sectors/*.webp  (Services page, Sector Desks), all from Unsplash, Unsplash License
-  (free for commercial use, attribution not required). Confirm each on Unsplash before launch.
-  food.webp           https://images.unsplash.com/photo-1414235077428-338989a2e8c0
+hero/services-*  (Services, title photo)  and  dark/book-*  (Home, "LLP Registration" card)
+  Gavel resting on a closed book.
+  https://images.unsplash.com/photo-1767972159871-b9f5d320be2b
+  Original: assets-src/dark/gavel-book.jpg
+
+hero/contact-*  (Contact, title photo)
+  Gavel on a dark surface.
+  https://images.unsplash.com/photo-1767972159674-460283907c21
+  Original: assets-src/dark/gavel-dark.jpg
+
+dark/gavel-*  (Home, About block, dark card)
+  Gavel with a gold band.
+  https://images.unsplash.com/photo-1769029265788-d7921a103403
+  Original: assets-src/dark/gavel-gold.jpg
+
+dark/food-*  (Home, "FSSAI Licence" card)
+  Plated dish on a dark table.
+  https://images.unsplash.com/photo-1581755386038-f959f0d4a1dd
+  Original: assets-src/dark/food.jpg
+
+dark/calculator-*  (Home, "GST Registration" card)
+  Calculator and keyboard on a desk.
+  https://images.unsplash.com/photo-1735467547583-d9fc4503f238
+  Original: assets-src/dark/calculator.jpg
+
+dark/seal-*  (Home, "Trademark" card)
+  Wax seal on paper.
+  https://images.unsplash.com/photo-1641477176034-1a3e10c343a8
+  Original: assets-src/dark/seal.jpg
+
+dark/building-*  (Home, "Company Incorporation" card)
+  Office tower seen from below.
+  https://images.unsplash.com/photo-1712567604499-08f207054260
+  Original: assets-src/dark/building.jpg
+
+sectors/*.webp  (Services, "Industries" photo wall). Originals: assets-src/sectors/
+  food.webp           the same dish photo as dark/food-* above (assets-src/dark/food.jpg)
   hospitality.webp    https://images.unsplash.com/photo-1566073771259-6a8506099945
   pharma.webp         https://images.unsplash.com/photo-1631549916768-4119b2e5f926
   cosmetics.webp      https://images.unsplash.com/photo-1596462502278-27bfdc403348
   real-estate.webp    https://images.unsplash.com/photo-1545324418-cc1a3fa10c00
-  manufacturing.webp  https://images.unsplash.com/photo-1581091226825-a6a2a5aee158
+  manufacturing.webp  https://images.unsplash.com/photo-1729997309806-870456b05202
   import-export.webp  https://images.unsplash.com/photo-1578575437130-527eed3abbec
+
+Logo, icons and favicon  (/public/brand, /public/favicon*, /public/icon-*, /public/apple-touch-icon.png, /public/og-image.jpg)
+  The client's own logo files, copied from brand/mvjc-legal-consultancy-logo in the workspace
+  and used exactly as supplied. Nothing is redrawn.
+
+No longer used (originals kept in assets-src/retired)
+  The Lady Justice cut-out that the earlier burgundy hero used (hero-lady-justice.jpg,
+  statue-src.jpg, statue-cutout.png), and two earlier sector photos that showed people
+  (sector-manufacturing-person.jpg, sector-food-diners.jpg).

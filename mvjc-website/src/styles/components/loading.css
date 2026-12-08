@@ -1,0 +1,42 @@
+/* Loading screen (components/layout/LoadingScreen.jsx). Shown on every full page load; index.html
+   paints the plain cover before React mounts. The page is rendered underneath the whole time. */
+.lx-loading {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+  color: var(--on-dark);
+  background: radial-gradient(80% 60% at 50% 42%, #221c19, rgba(34, 28, 25, 0) 70%), #0c0a09;
+  transition: transform 480ms var(--ease-in-out);
+  will-change: transform; overscroll-behavior: contain; touch-action: none;
+}
+.lx-loading.is-lifting { transform: translateY(-100%); }
+.lx-loading-inner { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+/* 1. The logo (the supplied file, untouched): it rises into view from top to bottom and settles,
+      then one band of light crosses it. The light is a gradient masked by the logo's own shape. */
+.lx-loading-logo { position: relative; display: block; width: 204px; animation: lx-load-logo 800ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lx-loading-logo img { display: block; width: 100%; height: auto; }
+.lx-loading-logo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 244, 214, 0) 38%, rgba(255, 244, 214, 0.95) 50%, rgba(255, 244, 214, 0) 62%) no-repeat;
+  background-size: 260% 100%;
+  -webkit-mask: url("/brand/logo-stacked-gold.svg") center / contain no-repeat;
+  mask: url("/brand/logo-stacked-gold.svg") center / contain no-repeat;
+  animation: lx-load-shine 620ms var(--ease-in-out) 260ms both;
+}
+@keyframes lx-load-logo {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); clip-path: inset(0 0 100% 0); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes lx-load-shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+
+/* 2. The stamp drops under the logo, a little to the right, clear of the lettering. */
+.lx-loading-stamp { margin: 6px 0 0 92px; }
+.lx-loading .lx-stamp[data-landed="true"] .lx-stamp-shine { animation-duration: 760ms; animation-delay: 320ms; }
+
+/* Lazy route placeholder: keeps the page height so the footer does not jump. */
+.lx-route-wait { min-height: 100vh; }
+
+@media (min-width: 768px) {
+  .lx-loading-logo { width: 300px; }
+  .lx-loading-stamp { width: 156px !important; height: 156px !important; margin: 4px 0 0 150px; }
+}

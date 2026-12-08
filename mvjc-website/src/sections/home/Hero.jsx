@@ -1,55 +1,68 @@
 import { useRef } from "react";
-import { Link } from "react-router-dom";
-import Laurel from "@/components/ui/Laurel.jsx";
-import useScrollParallax from "@/hooks/useScrollParallax.js";
+import { SITE, WHATSAPP_MESSAGES } from "@/config/site.js";
+import { HERO } from "@/data/home.js";
+import { whatsappHref } from "@/lib/contact-links.js";
+import { useScrollProgress } from "@/motion";
+import useMediaQuery from "@/hooks/useMediaQuery.js";
+import useOpenEnquiry from "@/hooks/useOpenEnquiry.js";
+import HeroPhoto from "@/components/ui/HeroPhoto.jsx";
+import { Arrow, ChevronDown, WhatsAppIcon } from "@/components/ui/Icons.jsx";
+import WarningQuestion from "@/sections/home/WarningQuestion.jsx";
 
-// Subtle parallax: the statue drifts up and the big word slides as you scroll.
-const PARALLAX = {
-  "--lx-py": (y) => `${y * -0.06}px`,
-  "--lx-px": (y) => `${y * 0.12}px`,
-};
-
-// 1. Hero: headline, call to action, and the framed bronze Lady Justice.
+// 1. Hero: a full-width dark photograph with the header over it. The headline sits top left in
+// large capitals with its middle line stepped in, the short description top right, the rotating
+// question in a hairline box bottom left and the two actions bottom right.
+// Page-load order: headline lines, description, question, actions.
 export default function Hero() {
-  const stageRef = useRef(null);
-  useScrollParallax(stageRef, PARALLAX);
+  const ref = useRef(null);
+  const mediaRef = useRef(null);
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const openEnquiry = useOpenEnquiry();
+
+  // Desktop only: the photograph drifts down a little as the hero scrolls away.
+  useScrollProgress(ref, {
+    mode: "exit",
+    enabled: desktop,
+    still: 0,
+    onChange(p) {
+      if (mediaRef.current) mediaRef.current.style.transform = `translate3d(0, ${(56 * p).toFixed(1)}px, 0)`;
+    },
+  });
 
   return (
-    <section className="lx-hero">
-      <div className="lx-container lx-hero-head">
-        <h1 className="lx-title lx-rise">
-          From Business Formation <br className="lx-br" />
-          To Business Growth
-        </h1>
-        <p className="lx-sub lx-rise" style={{ animationDelay: "120ms" }}>
-          We help entrepreneurs and companies set up, license and run their business compliantly, from the first registration to long-term growth, with one accountable team.
-        </p>
-        <Link to="/contact" className="lx-btn lx-rise" style={{ animationDelay: "220ms" }}>
-          Book a Free Consultation <span aria-hidden="true">↗</span>
-        </Link>
+    <section className="lx-hero lx-hero-home lx-dark" data-hero data-dark ref={ref}>
+      <div className="lx-hero-media" ref={mediaRef}>
+        <HeroPhoto name="home" className="lx-enter-photo" />
       </div>
 
-      <div className="lx-container lx-stage" ref={stageRef}>
-        <div className="lx-frame" aria-hidden="true" />
-        <div className="lx-bigword" aria-hidden="true">MVJC</div>
-        <div className="lx-statue-wrap">
-          <img
-            className="lx-statue"
-            src="/images/lady-justice.webp"
-            width="1000"
-            height="1064"
-            fetchpriority="high"
-            decoding="async"
-            alt="Bronze statue of Lady Justice, blindfolded, holding the scales"
-          />
+      <div className="lx-container lx-hero-inner">
+        <div className="lx-hero-top">
+          <div>
+            <p className="lx-label lx-hero-caption lx-enter" style={{ "--d": "80ms" }}>{HERO.caption}</p>
+            <h1 className="lx-display" aria-label={SITE.tagline}>
+              {HERO.lines.map((line, i) => (
+                <span key={line} className="lx-enter-line" style={{ "--d": `${120 + i * 80}ms` }} aria-hidden="true">
+                  <span>{line}</span>
+                </span>
+              ))}
+            </h1>
+          </div>
+          <p className="lx-hero-sub lx-enter" style={{ "--d": "300ms" }}>{HERO.sub}</p>
         </div>
 
-        <p className="lx-side lx-side-left">
-          <strong>One</strong> Relationship Manager for setup, licences and compliance, with specialist desks for <strong>7</strong> regulated sectors.
-        </p>
-        <div className="lx-side lx-side-right">
-          <Laurel>One Accountable Team</Laurel>
-          <Laurel>Transparent Fees</Laurel>
+        <div className="lx-hero-bottom">
+          <WarningQuestion className="lx-enter" style={{ "--d": "360ms" }} />
+          <div className="lx-hero-cta lx-enter" style={{ "--d": "420ms" }}>
+            <button type="button" className="lx-btn lx-btn-outline" onClick={() => openEnquiry()}>
+              Book a Free Consultation <Arrow />
+            </button>
+            <a className="lx-btn lx-btn-outline" href={whatsappHref(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp with ${SITE.shortName}`}>
+              <WhatsAppIcon size={16} /> Chat on WhatsApp
+            </a>
+          </div>
+          <a className="lx-hero-scroll lx-enter" href="#about" style={{ "--d": "480ms" }}>
+            Scroll to explore <ChevronDown />
+          </a>
         </div>
       </div>
     </section>

@@ -1,31 +1,133 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--brown);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
   background: var(--cream);
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 p { margin: 0 0 1em; }
-h1, h2, h3, h4 { margin: 0 0 0.5em; line-height: 1.2; font-family: var(--font-head); }
+h1, h2, h3, h4 { margin: 0 0 0.5em; line-height: 1.2; font-family: var(--font-head); font-weight: 600; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.lx-container { width: min(100% - 40px, var(--max)); margin-inline: auto; }
-.lx-narrow { max-width: 880px; }
-.lx-muted { color: var(--muted); }
-.lx-eyebrow {
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--gold-text); margin-bottom: 0.8em;
+/* Focus: gold ring on dark, ink ring on paper (gold lacks contrast there). */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.lx-dark :focus-visible, .lx-on-dark:focus-visible, .lx-on-dark :focus-visible { outline-color: var(--logo-gold); }
+
+.lx-skip {
+  position: fixed; left: 12px; top: 12px; z-index: 3000; padding: 12px 16px;
+  background: var(--ink); color: var(--cream); font-size: 0.9rem; font-weight: 500;
+  transform: translateY(-200%);
 }
-.lx-eyebrow-light { color: var(--gold-light); }
-.lx-h2 { font-size: clamp(1.6rem, 4.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.18; }
-.lx-h3 { font-size: 1.1rem; font-weight: 700; margin-top: 1.2em; }
-.lx-link { color: var(--gold-text); font-weight: 600; font-size: 0.85rem; }
-.lx-link:hover { color: var(--brown); text-decoration: underline; }
+.lx-skip:focus { transform: none; outline-color: var(--logo-gold); }
+
+/* Page wrapper: holds main and footer, and the global scroll doodle behind the content. */
+.lx-page { position: relative; overflow-x: clip; }
+main { display: block; min-height: 100vh; }
+main:focus { outline: none; }
+
+/* Content sits above the scroll doodle (z-index 1); section backgrounds sit below it. */
+.lx-container { position: relative; z-index: 2; width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.lx-narrow { max-width: 880px; }
+
+.lx-section { position: relative; padding: var(--section) 0; }
+.lx-alt { background: var(--cream-3); --gold-text: #70552f; --text-muted: #5f574e; --line: #cdc4b7; }
+
+/* Dark scenes: flat charcoal, like the photographs. */
+.lx-dark { position: relative; color: var(--on-dark); background: var(--char-800); }
+.lx-watermark {
+  position: absolute; pointer-events: none; user-select: none;
+  width: min(120vw, 760px); height: auto; aspect-ratio: 1; opacity: 0.05;
+}
+
+/* Type */
+.lx-muted { color: var(--text-muted); }
+.lx-dark .lx-muted { color: var(--on-dark-muted); }
+.lx-h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.lx-lead { font-size: 1.0625rem; color: var(--text-muted); max-width: 56ch; }
+/* Emphasis inside capitals: the same face, much heavier. */
+.lx-accent { font-weight: 800; }
+
+/* Section heading: one giant word or two in capitals, a hairline with a short heavy start,
+   then the statement in capitals with its key words in bold. */
+.lx-head { margin-bottom: 36px; }
+.lx-giant {
+  margin: 0; font-family: var(--font-head); font-weight: 600;
+  font-size: clamp(2.15rem, 9.6vw, 5.75rem); line-height: 0.98; letter-spacing: -0.04em; text-transform: uppercase;
+}
+.lx-head-rule { position: relative; display: block; height: 1px; margin: 16px 0 22px; background: var(--line-strong); transform-origin: left center; }
+.lx-head-rule::before { content: ""; position: absolute; left: 0; top: -1px; width: clamp(48px, 9vw, 120px); height: 3px; background: var(--ink); }
+.lx-dark .lx-head-rule { background: var(--line-dark); }
+.lx-dark .lx-head-rule::before { background: var(--logo-gold); }
+.lx-head-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.lx-statement, .lx-h2 {
+  margin: 0; max-width: 30em; font-family: var(--font-head); font-weight: 500;
+  font-size: clamp(1.05rem, 0.86rem + 0.95vw, 1.6rem); line-height: 1.26; letter-spacing: -0.01em; text-transform: uppercase;
+}
+.lx-head-text { max-width: 52ch; font-size: 0.95rem; }
+.lx-head-text p:last-child { margin-bottom: 0; }
+.lx-head-text > * + * { margin-top: 20px; }
+
+/* Small label in capitals: section markers, captions, "You get". */
+.lx-eyebrow, .lx-label {
+  font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.lx-eyebrow { display: block; margin: 0 0 1.2rem; }
+.lx-dark .lx-eyebrow, .lx-dark .lx-label { color: var(--on-dark-muted); }
+
+/* Hairline. */
+.lx-rule { display: block; height: 1px; border: 0; margin: 0; background: var(--line-strong); transform-origin: left center; }
+.lx-dark .lx-rule { background: var(--line-dark); }
+
+/* Text link: small capitals, underlined. */
+.lx-link {
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+  transition: color var(--dur-micro) var(--ease-out), text-underline-offset var(--dur-micro) var(--ease-out);
+}
+.lx-dark .lx-link { color: var(--cream); }
+.lx-link .lx-arrow { transition: transform var(--dur-micro) var(--ease-out); }
+@media (hover: hover) {
+  .lx-link:hover { text-underline-offset: 8px; }
+  .lx-link:hover .lx-arrow { transform: translate(3px, -3px); }
+}
+
+.lx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lx-chips li, .lx-chip {
+  padding: 6px 12px; border: 1px solid var(--line-strong);
+  font-size: 0.76rem; font-weight: 500; line-height: 1.35; color: var(--ink);
+}
+
+/* Hairline box with a small plus in the corner: figures, pillars, risks, packages. */
+.lx-box { position: relative; border: 1px solid var(--line-strong); }
+.lx-box::after, .lx-plusmark {
+  content: ""; position: absolute; right: 16px; top: 16px; width: 11px; height: 11px; pointer-events: none;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
+/* Doodles: ink on paper, gold on dark. */
+.lx-doodle { flex: none; color: var(--ink); }
+.lx-dark .lx-doodle { color: var(--logo-gold); }
+
+.lx-arrow { display: inline-block; width: 0.8em; height: 0.8em; flex: none; }
+.lx-check { display: inline-block; width: 0.8em; height: 0.8em; flex: none; vertical-align: -0.05em; }
+
+@media (min-width: 768px) {
+  .lx-head { margin-bottom: 48px; }
+  .lx-head-rule { margin: 22px 0 28px; }
+}
+@media (min-width: 1024px) {
+  .lx-head { margin-bottom: 64px; }
+  .lx-head-body { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .lx-head-text { justify-self: end; }
+}

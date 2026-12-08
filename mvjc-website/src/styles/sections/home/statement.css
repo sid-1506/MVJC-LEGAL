@@ -1,14 +1,50 @@
-/* Statement: grey to brown, word by word */
-.lx-statement { padding: 72px 0 56px; }
-.lx-statement-text {
-  text-align: center; margin: 0;
-  font-family: var(--font-head);
-  font-size: clamp(1.3rem, 3.8vw, 2.3rem); font-weight: 600; line-height: 1.36; letter-spacing: -0.015em;
+/* About: a statement in capitals whose words go from faded to full ink with the scroll, then the
+   figures as hairline boxes set like a chequerboard beside one dark card. */
+.lx-words { max-width: 46em; }
+.lx-words > span { opacity: 0.22; transition: opacity var(--dur-ui) var(--ease-out); }
+.lx-words > span.is-lit { opacity: 1; }
+@keyframes lx-word-lit { from { opacity: 0.22; } to { opacity: 1; } }
+@supports (animation-timeline: view()) and (animation-range-start: cover 10%) {
+  .lx-words.is-native { view-timeline: --lx-words block; }
+  .lx-words.is-native > span {
+    transition: none; animation: lx-word-lit linear both; animation-timeline: --lx-words;
+    animation-range: cover calc(14% + var(--p) * 30%) cover calc(19% + var(--p) * 30%);
+  }
 }
-.lx-statement-text span { color: var(--dim); transition: color 0.35s ease; }
-.lx-statement-text span.is-lit { color: var(--brown); }
 
-/* Desktop (960px and up) */
-@media (min-width: 960px) {
-  .lx-statement { padding: 112px 0 80px; }
+.lx-figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.lx-figure-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 1px 1px 0; }
+/* The number comes first in the markup ("5 Step process") and is shown at the bottom of the box. */
+.lx-figure { display: flex; flex-direction: column-reverse; justify-content: space-between; gap: 28px; min-height: 168px; padding: 16px; margin: 0 -1px -1px 0; }
+.lx-figure-cap { margin: 0; max-width: 22ch; padding-right: 20px; font-size: 0.78rem; line-height: 1.4; color: var(--text-muted); }
+.lx-figure-cap strong { display: block; font-weight: 600; color: var(--ink); }
+.lx-figure-n { margin: 0; font-family: var(--font-head); font-size: clamp(1.8rem, 8.4vw, 3.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+
+/* The dark card: a short summary, the link to the About page and a photograph. */
+.lx-figure-card { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lx-figure-card-text { padding: 18px 18px 8px; }
+.lx-figure-facts { display: grid; gap: 6px; margin: 12px 0 8px; font-size: 0.84rem; line-height: 1.4; color: var(--on-dark); }
+.lx-figure-facts strong { font-family: var(--font-head); font-weight: 600; color: var(--cream); }
+.lx-figure-photo { position: relative; display: block; min-height: 190px; }
+.lx-figure-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 600px) {
+  .lx-figure { padding: 18px 20px; }
+  .lx-figure-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lx-figure-card-text { padding: 24px 24px 14px; }
+}
+@media (min-width: 1024px) {
+  .lx-figures { grid-template-columns: minmax(0, 4fr) minmax(0, 1.2fr); gap: 0; }
+  .lx-figure-list { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(176px, auto)); padding: 0; }
+  .lx-figure:nth-child(1) { grid-area: 1 / 1; }
+  .lx-figure:nth-child(2) { grid-area: 2 / 2; }
+  .lx-figure:nth-child(3) { grid-area: 1 / 3; }
+  .lx-figure:nth-child(4) { grid-area: 2 / 4; }
+  .lx-figure { margin: 0 -1px -1px 0; }
+  .lx-figure-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .lx-figure-card-text { padding: 18px 18px 8px; }
+  .lx-figure-photo { min-height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-words > span { opacity: 1 !important; animation: none !important; }
 }
