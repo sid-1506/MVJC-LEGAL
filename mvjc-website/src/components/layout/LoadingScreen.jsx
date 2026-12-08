@@ -9,7 +9,7 @@ import RegisteredStamp from "@/components/ui/RegisteredStamp.jsx";
 //
 // index.html decides before first paint whether it runs: once per browser session
 // (sessionStorage) and never with reduced motion. It then adds html.is-loading, which shows a
-// plain burgundy cover until this component mounts. The real page renders underneath from the
+// plain charcoal cover until this component mounts. The real page renders underneath from the
 // start, so the largest content is painted early; html.is-ready starts the page-load choreography.
 const T = { count: [150, 1250], stamp: 1250, logo: 1520, lift: 2000, done: LOADING.totalMs };
 
