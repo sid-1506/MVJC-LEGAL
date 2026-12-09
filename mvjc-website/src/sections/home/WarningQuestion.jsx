@@ -4,12 +4,11 @@ import { usePrefersReducedMotion } from "@/motion";
 import { useAppState } from "@/lib/app-state.js";
 import { pad2 } from "@/lib/format.js";
 
-// Rotating question in the hero, set in a hairline box like the figure boxes further down the
-// page: a small label and a count on top, the question typed out in capitals, a short factual
-// consequence under it, and a row of ticks that shows which question is up.
+// Rotating question on a dark card: a small label and a count on top, the question typed out, a
+// short factual consequence under it, and a row of ticks that shows which question is up.
 // Screen readers get the whole sentence at once from a hidden live region, never letter by letter.
-// It pauses while the hero is off screen, the tab is hidden, or the pointer or focus is on it.
-// With reduced motion it shows the first question and does not rotate.
+// It pauses while it is off screen, the tab is hidden, or the pointer is on it. With reduced
+// motion it shows the first question and does not rotate.
 const TYPE_MS = 34;
 const HOLD_MS = 2800;
 const OUT_MS = 230;
@@ -18,19 +17,18 @@ const longest = (key) => WARNING_QUESTIONS.reduce((a, q) => (q[key].length > a.l
 const LONGEST_QUESTION = longest("question");
 const LONGEST_CHIP = longest("chip");
 
-export default function WarningQuestion({ className = "", style }) {
+export default function WarningQuestion() {
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState(WARNING_QUESTIONS[0].question.length);
   const [leaving, setLeaving] = useState(false);
   const [inView, setInView] = useState(false);
-  const { ready } = useAppState(); // not while the loading screen is still up
+  const { ready } = useAppState();
   const active = inView && ready;
   const paused = useRef(false);
   const ref = useRef(null);
   const reduce = usePrefersReducedMotion();
   const item = WARNING_QUESTIONS[index];
 
-  // Only run while the hero is on screen.
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
@@ -78,19 +76,13 @@ export default function WarningQuestion({ className = "", style }) {
   };
 
   return (
-    <div
-      className={`lx-warn ${className}`}
-      style={style}
-      ref={ref}
-      onMouseEnter={pause(true)}
-      onMouseLeave={pause(false)}
-    >
+    <div className="lx-card lx-warn" ref={ref} onMouseEnter={pause(true)} onMouseLeave={pause(false)}>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {item.question} {item.chip}.
       </p>
       <div className="lx-warn-head" aria-hidden="true">
-        <span className="lx-label">Ask yourself</span>
-        <span className="lx-label lx-num">{pad2(index + 1)} / {pad2(WARNING_QUESTIONS.length)}</span>
+        <span className="lx-pill">Ask yourself</span>
+        <span className="lx-warn-count">{pad2(index + 1)} / {pad2(WARNING_QUESTIONS.length)}</span>
       </div>
       <div className={`lx-warn-view ${leaving ? "is-leaving" : ""}`} aria-hidden="true">
         <p className="lx-warn-q">

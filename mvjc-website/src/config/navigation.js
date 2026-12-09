@@ -1,50 +1,28 @@
-// Main navigation, used by the header, the mobile menu and the footer.
+// Header, mobile menu and footer links (brief, section 2). Services is the mega menu: its
+// columns come from src/data/catalogue.js (MENU_COLUMNS) and its journey strip from
+// src/data/journeys.js. Page titles and descriptions live in shared/routes.js.
+import { SITE } from "@/config/site.js";
+import { LEGAL_PAGES, legalPath } from "@/data/legal.js";
+
 export const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
+  { to: "/about", label: "About Us" },
+  { to: "/services", label: "Services", mega: true },
+  { to: "/who-we-serve", label: "Who We Serve" },
+  { to: "/resources", label: "Resources" },
+  { to: "/contact", label: "Contact Us" },
+];
+
+export const CONSULTATION_LINK = { to: "/consultation", label: "Get a Consultation" };
+
+// Footer column 4 (brief): Company. Careers shows only once its page exists.
+export const COMPANY_LINKS = [
   { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
+  { to: "/who-we-serve", label: "Who We Serve" },
+  { to: "/resources", label: "Resources" },
+  ...(SITE.careersUrl ? [{ href: SITE.careersUrl, label: "Careers" }] : []),
   { to: "/contact", label: "Contact" },
 ];
 
-// Policy links in the footer (all point to the placeholders on the Contact page for now).
-export const POLICY_LINKS = ["Privacy policy", "Terms of use", "Disclaimer", "Cookie notice"].map((label) => ({
-  to: "/contact#policies",
-  label,
-}));
-
-// Page titles and descriptions (src/hooks/useSeo.js, sitemap). `source` is the page's file, which
-// the server uses to find its built script (server/app.js); `photo` is its title photograph
-// (src/data/heroes.js), which the server preloads.
-export const PAGES = {
-  home: {
-    source: "src/pages/Home.jsx",
-    photo: "home",
-    path: "/",
-    title: "MVJC Legal Consultancy | From Business Formation to Business Growth",
-    description:
-      "Company and LLP registration, GST, trademark, FSSAI licences and yearly compliance, handled by one accountable team. Book a free consultation with MVJC.",
-  },
-  about: {
-    source: "src/pages/About.jsx",
-    photo: "about",
-    path: "/about",
-    title: "About MVJC | Mastery, Vision, Journey, Clarity",
-    description:
-      "MVJC is a business setup, licensing and compliance consultancy. One Relationship Manager, seven sector desks and CA, CS and legal professional support under one roof.",
-  },
-  services: {
-    source: "src/pages/Services.jsx",
-    photo: "services",
-    path: "/services",
-    title: "Services | Registration, GST, Trademark, FSSAI and Compliance | MVJC",
-    description:
-      "Private Limited, OPC and LLP registration, GST services, trademark registration, FSSAI licences, ROC annual filing, advisory and business documents.",
-  },
-  contact: {
-    source: "src/pages/Contact.jsx",
-    photo: "contact",
-    path: "/contact",
-    title: "Contact MVJC | Call, WhatsApp or Send an Enquiry",
-    description: "Call or WhatsApp MVJC on +91 96991 84767, or send an enquiry. A team member explains the next step in plain words.",
-  },
-};
+// Footer bottom bar (brief): the four legal pages.
+export const LEGAL_LINKS = LEGAL_PAGES.map((l) => ({ to: legalPath(l.id), label: l.name }));

@@ -1,8 +1,13 @@
-# MVJC Consultancy & Legals: website
+# MVJC Legal & Business Consultancy: website
 
-The marketing website for MVJC, a business setup, licensing and compliance consultancy.
-MVJC is not a law firm. Site copy must not promise "legal services" or guaranteed approvals.
-The disclaimer must stay on every page. The enquiry form must never ask for PAN, Aadhaar or documents.
+The website for MVJC (Mastery. Vision. Justice. Clarity.), a business registration, documentation,
+licensing and compliance consultancy. MVJC is not a law firm: legal work is done through independent
+advocates, tax and audit work through Chartered Accountants, and ROC certification through Company
+Secretaries. Site copy must not promise guaranteed approvals. The footer disclaimer stays on every page and
+under every form. Forms never ask for PAN, Aadhaar or documents.
+
+The content follows the client's "MVJC Website Brief for Developer" (9 Dec 2026). The brief's CMS
+(section 7) is not built: content lives in the files listed under "Common edits".
 
 Stack:
 - Front end: React 18 with Vite 5 and react-router-dom 6.
@@ -14,91 +19,90 @@ Stack:
 | --- | --- |
 | `npm install` | Install dependencies |
 | `npm run dev` | Start the site on http://localhost:3000 and the API on port 3001. Vite forwards `/api` requests to the API. |
-| `npm run build` | Build the production site into `dist/` |
+| `npm run build` | Build the production site into `dist/` (one HTML file per page) |
 | `npm start` | Serve `dist/` and the API together, in production mode, on `PORT` (default 3001) |
-| `python3 scripts/build-images.py` | Rebuild the web images in `public/` from the originals in `assets-src/`. Needs Pillow. |
+| `python3 scripts/build-images.py` | Rebuild the web images in `public/images/photos` from the originals in `assets-src/`. Needs Pillow. |
+
+## Hosting
+
+The site can run in two ways.
+
+- **With the Express server (`npm start`):** serves the built site and the enquiry API together. Enquiries are saved to `server/data/enquiries.jsonl`. Unknown addresses get the "Page not found" page with status 404.
+- **On Vercel (static):** set the project's Root Directory to `mvjc-website`. Vercel runs `npm run build` and serves `dist/`. The build writes one HTML file per page (`dist/about.html`, `dist/services/intellectual-property/trademark-registration.html` and so on) with that page's own title, description and structured data, plus `404.html`, and, once `SITE.url` is set, `robots.txt` and `sitemap.xml`. `vercel.json` serves them at clean addresses. Vercel publishes the `main` branch to the live address; every other branch gets a preview address.
+
+**The enquiry API does not run on Vercel.** Vercel serves only the built files, so the forms cannot send there; they show the error with the Call and WhatsApp links instead. Before relying on the forms on Vercel, decide where enquiries should go (see "Still to confirm").
 
 ## Folder structure
 
 ```
-index.html              Page shell: fonts, favicon, the first-visit loading cover
-vite.config.js          Path aliases, the /api dev proxy, head tags, .br/.gz copies of the build
-jsconfig.json           The same aliases, for the editor
+index.html              Page shell: fonts, favicon, the loading cover
+vite.config.js          Aliases, the /api dev proxy, per-page HTML files, .br/.gz copies of the build
+vercel.json             Clean addresses and cache headers on Vercel
 
 shared/
-  enquiry.js            Enquiry form options, field limits and validation, used by the browser and the server
-  seo.js                Head tags for each page: title, description, Open Graph, structured data, title-photo preload
+  routes.js             Every page: address, kind, title tag, description, breadcrumb (browser, build and server)
+  seo.js                Head tags per page: canonical, Open Graph, structured data; robots.txt and sitemap.xml
+  enquiry.js            Form options, which fields each form needs, validation (browser and server)
 
-server/
-  index.js              Starts the server
-  app.js                Express app: API routes and, in production, the built site with per-page head tags
-  config.js             Paths, port and environment
-  routes/enquiry.js     POST /api/enquiry
-  routes/seo.js         robots.txt and sitemap.xml
-  lib/enquiry-store.js  Saves enquiries to server/data/enquiries.jsonl (git-ignored)
-  lib/compress.js       Sends the pre-compressed build files
+server/                 Express: API routes and, in production, the built site with per-page head tags
 
 src/
-  main.jsx              Entry point: loads styles and mounts the app
   App.jsx               Routes and page layout
   config/
-    site.js             The one place for business details: name, phone, WhatsApp, email, address, hours,
-                        disclaimer, the seven service groups, featured services, packages, testimonials
-    navigation.js       Pages (path, title, description, title photo), header, footer and policy links
-  data/                 Page content: home, about, FAQ, process steps, sectors, photo lists (heroes.js, photos.js)
-  pages/                One file per route; each one only arranges sections
-  sections/             Page sections, grouped by page (home/, about/, services/, contact/, shared/)
+    site.js             Brand, phone, WhatsApp, email, address, fixed wording (disclaimers, consent line,
+                        fees note), WhatsApp messages, analytics ID, testimonials, About-page details
+    navigation.js       Header, footer and legal links
+  data/
+    catalogue.js        The 8 service categories and their 126 services (one page each), mega menu, footer lists
+    service-content.js  Content for each service page (overview, documents, process, fees, FAQs); all optional
+    journeys.js         Start a Business, Protect Your Brand, Get Licensed, Stay Compliant
+    audiences.js        Who We Serve
+    home.js, about.js   Page copy
+    faq.js, resources.js, legal.js
+  pages/                One file per page template (Home, Category, Service, Journey, Contact, ...)
+  sections/home/        The home page sections, in the brief's order
   components/
-    layout/             Header and mobile menu, footer, Call and WhatsApp buttons, page title block,
-                        loading screen, callback popup, scroll line
-    ui/                 Small reusable pieces: SectionHead, HeroPhoto, Photo, Reveal, CountUp, icons, logo, stamp
-    forms/              Enquiry form
-  hooks/                Media query, scroll lock, focus trap, open-enquiry, page head tags
-  motion/               One shared scroll loop, reveal-on-scroll and the reduced-motion check
-  lib/                  Helpers: tel and WhatsApp links, formatting, small shared state
-  styles/
-    index.css           Imports every partial, in order
-    tokens.css          Colours, fonts, widths
-    base.css            Reset, type, section headings, hairline boxes, layout utilities
-    components/         One file per shared component
-    sections/home/      One file per home page section (the hero rules also cover the inner-page title blocks)
-    pages/              About, Services and Contact sections
-    motion.css          Reveal and entrance animations, and reduced-motion overrides (must stay last)
+    layout/             Header, mega menu, mobile menu, search, footer, Call/WhatsApp/Enquire bar,
+                        page banner, loading screen, disclaimer, cookie banner, callback popup
+    blocks/             FAQ, closing call to action, service and article cards
+    forms/              Enquiry (short and full), quick enquiry, consultation booking, shared fields
+    ui/                 Brand mark, logo, icons, photo, section, pill, breadcrumbs, stamp, reveal
+  hooks/                Page head tags, current route, form sending, focus trap, scroll lock
+  lib/                  Contact links, analytics, search index, storage, small shared state
+  styles/               tokens.css, base.css, components/, sections/home.css, pages/pages.css, motion.css (last)
 
-public/                 Files served as-is: fonts, logo files, favicon and web images (sources in images/CREDITS.txt)
-assets-src/             Original photos used by scripts/build-images.py (retired/ holds unused originals)
-scripts/                Image build (build-images.py) and a background-removal tool that is no longer needed
+public/                 Fonts, logo files, favicon and web images (sources in images/CREDITS.txt)
+assets-src/             Original photos used by scripts/build-images.py
 ```
 
-The `@` alias points to `src/` and `@shared` points to `shared/`. For example: `import { SITE } from "@/config/site.js"`.
+The `@` alias points to `src/` and `@shared` points to `shared/`.
 
 ## Look and layout
 
-Every section follows the same pattern: a very large section name in capitals, a hairline with a short
-heavy start, then one statement in capitals with the key words in bold (`SectionHead.jsx`). Content sits in
-flat hairline boxes with a small plus mark, in photo cards, or in hairline rows. Pages are warm paper
-(`--cream`) with near-black ink; title blocks, the footer and a few cards are charcoal with dark photographs.
-The logo's gold and burgundy are used only as accents. Nothing has rounded corners.
-
-Each page opens with a full-width photograph behind the title. The Home title block also holds the rotating
-"Ask yourself" questions (bottom left) and the two main buttons (bottom right).
+The layout follows the client's reference: a light paper page, rounded section shells and cards, small pill
+labels, large sans-serif headings (Inter Tight) whose second half is in a softer tone, round ↗ buttons, a
+three-card block with a photo card and stacked photos, and a row of figures. The palette is unchanged: paper,
+near-black ink, charcoal, and the logo's gold and burgundy as accents. No gavels, scales or statues.
 
 ## Common edits
 
-- **Phone, WhatsApp, email, address or office hours:** edit `src/config/site.js`. The header, footer, contact page, popup and Call/WhatsApp buttons all read from this file. A value left as `null` hides the part of the page that needs it.
-- **Services, featured services, packages, testimonials:** also `src/config/site.js`.
-- **Menu links and page titles:** edit `src/config/navigation.js`.
-- **Home, About, FAQ, process and sector text:** edit the files in `src/data/`.
-- **Enquiry form options and validation:** edit `shared/enquiry.js`. The browser form and the server both use this file.
-- **Colours and fonts:** edit `src/styles/tokens.css`.
-- **Photographs:** put the original in `assets-src/dark/` (or `assets-src/sectors/`), add it to `scripts/build-images.py`, run the script, then list it in `src/data/heroes.js` (title photos) or `src/data/photos.js` (cards) and in `public/images/CREDITS.txt`. Do not use photographs of people.
-- **Styles:** each component or section has its own CSS file. Rules are written for phones first; wider layouts follow at the end of each file (600px, 768px, 1024px and up). Keep `motion.css` imported last in `src/styles/index.css`.
+- **Phone, WhatsApp, email, address, hours, map:** `src/config/site.js`. A value left as `null` hides the part of the site that needs it.
+- **Services and categories:** `src/data/catalogue.js`. A new service gets its page, menu entry, search entry, title and sitemap entry automatically.
+- **A service page's content:** `src/data/service-content.js`. Every field is optional; a section without content is not shown. Fees show "Get a quote" until `feeFrom` is set.
+- **Articles and checklists:** `src/data/resources.js`. Each article gets its own page.
+- **Testimonials, Google rating, trust figures, founder, team:** `src/config/site.js`. Hidden while empty.
+- **Google Analytics:** set `ANALYTICS.ga4Id` in `src/config/site.js`. The cookie banner then appears and analytics loads only after "Accept". Form sends, call clicks and WhatsApp clicks are recorded as events.
+- **Form options and validation:** `shared/enquiry.js`.
+- **Colours and fonts:** `src/styles/tokens.css`.
 
 ## Still to confirm before launch
 
-- Email address, office address, office hours and the live web address are `null` in `src/config/site.js` (marked `TODO: client to provide`). The parts of the site that need them stay hidden until they are filled in.
-- `TESTIMONIALS` in `src/config/site.js` is empty, so the testimonials section is hidden. Add only real, approved quotes.
-- The figures on the site describe how MVJC works (5 steps, 7 sector desks, 1 Relationship Manager, 30-15-7 day reminders). No client counts or ratings are shown; add them only when the client supplies real numbers.
-- The policy text in `src/sections/contact/Policies.jsx` is a placeholder.
-- Confirm the brand name shown on the site against the registered legal name used in the footer and disclaimer.
-- Confirm the licences for the stock photos listed in `public/images/CREDITS.txt`.
+- **Logo with the new name.** The supplied logo still reads "MVJC Legal Consultancy". Until a new one arrives, the site shows the supplied icon with "MVJC Legal & Business Consultancy" set in text.
+- **Wording drafted by the developer, for the client to approve:** the "Justice" line on About (`src/data/about.js`), the client-type descriptions and service lists on Who We Serve (`src/data/audiences.js`, apart from the pharmaceutical list, which is the brief's), the fees note on service pages (`FEES_NOTE`), the consultation and thank-you steps.
+- **Email, office address, hours, map and the live web address** are `null` in `src/config/site.js`.
+- **Privacy Policy, Terms, Disclaimer, Refund Policy:** the brief asks for advocate-drafted text. Each page currently says the final text is being prepared (`src/data/legal.js`).
+- **Service page content:** fees, timelines, documents, processes and most FAQs (brief, section 5) for each service.
+- **Real figures, testimonials and the Google Business Profile** (brief, sections 3.2 and 3.8).
+- **Articles and PDF checklists** (brief, section 6), and the structure quiz and compliance calendar (section 7).
+- **Where enquiries go when hosted on Vercel** (email or Google Sheet backend, reCAPTCHA keys), and the GA4 ID.
+- Confirm the licences for the stock photos in `public/images/CREDITS.txt`.

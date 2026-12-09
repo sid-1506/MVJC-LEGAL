@@ -1,63 +1,70 @@
-/* Buttons: flat rectangles with small capitals, no shadows.
-   Primary: ink with paper text. .lx-btn-outline: a 1px outline. .lx-btn-gold: the Call button.
-   Hover lifts 2px and swaps fill and outline; press goes to 0.97; release springs back. */
+/* Buttons: rounded pills. Ink (primary on paper), gold (call to action), outline. Round ↗ buttons
+   (.lx-round) open a card's page. Every target is at least 44px. */
 .lx-btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.7em;
-  min-height: 48px; padding: 0.5em 1.5em;
-  background: var(--ink); color: var(--cream);
-  border: 1px solid var(--ink); border-radius: var(--radius);
-  font: inherit; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.25; text-align: center;
-  cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
-  transition: transform var(--dur-ui) var(--ease-spring), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;
+  min-height: 48px; padding: 0.6em 1.45em; border: 1px solid var(--ink); border-radius: var(--r-pill);
+  background: var(--ink); color: #fff; font-size: 0.95rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-align: center;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.lx-btn .lx-arrow, .lx-btn svg { transition: transform var(--dur-micro) var(--ease-out); flex: none; }
+.lx-btn svg { flex: none; transition: transform var(--dur-micro) var(--ease-out); }
+.lx-btn:active:not(:disabled) { transform: scale(0.97); }
+.lx-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.lx-btn-sm { min-height: 44px; padding: 0.5em 1.2em; font-size: 0.88rem; }
 @media (hover: hover) {
-  .lx-btn:hover:not(:disabled) { transform: translateY(-2px); background: transparent; color: var(--ink); transition-duration: var(--dur-micro); transition-timing-function: var(--ease-out); }
-  .lx-btn:hover:not(:disabled) .lx-arrow { transform: translate(3px, -3px); }
+  .lx-btn:hover:not(:disabled) { background: var(--char-600); border-color: var(--char-600); }
+  .lx-btn:hover:not(:disabled) svg:last-child { transform: translate(2px, -2px); }
 }
-.lx-btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 90ms; transition-timing-function: var(--ease-out); }
-.lx-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.lx-btn-sm { min-height: 44px; padding: 0.4em 1.2em; font-size: 0.7rem; }
-
-.lx-btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
-@media (hover: hover) { .lx-btn-outline:hover:not(:disabled) { background: var(--ink); color: var(--cream); } }
-
-.lx-btn-gold { background: var(--logo-gold); color: var(--ink); border-color: var(--logo-gold); }
-@media (hover: hover) { .lx-btn-gold:hover:not(:disabled) { background: #d8b780; border-color: #d8b780; color: var(--ink); } }
-
-/* On dark: the outline is paper white, and the primary button is paper with ink text. */
-.lx-dark .lx-btn-outline, .lx-on-dark .lx-btn-outline { color: var(--cream); border-color: rgba(241, 236, 229, 0.72); }
-.lx-dark .lx-btn:not(.lx-btn-gold):not(.lx-btn-outline) { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.lx-btn-gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.lx-btn-outline { background: var(--card-base); color: var(--ink); border-color: transparent; }
 @media (hover: hover) {
-  .lx-dark .lx-btn-outline:hover:not(:disabled), .lx-on-dark .lx-btn-outline:hover:not(:disabled) { background: var(--cream); border-color: var(--cream); color: var(--ink); }
-  .lx-dark .lx-btn:not(.lx-btn-gold):not(.lx-btn-outline):hover:not(:disabled) { background: transparent; color: var(--cream); }
+  .lx-btn-gold:hover:not(:disabled) { background: var(--gold-soft); border-color: var(--gold-soft); }
+  .lx-btn-outline:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--page); }
 }
-
-/* The plus that turns into a minus on accordions. */
-.lx-plus { position: relative; flex: none; width: 15px; height: 15px; }
-.lx-plus::before, .lx-plus::after {
-  content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; margin-top: -0.5px; background: currentColor;
-  transition: transform var(--dur-ui) var(--ease-out);
-}
-.lx-plus::after { transform: rotate(90deg); }
-[aria-expanded="true"] .lx-plus::after { transform: rotate(0deg); }
-
-/* Text links that are buttons. */
-button.lx-link { padding: 0; background: none; border: 0; cursor: pointer; font-family: inherit; }
-
-.lx-tag {
-  display: inline-block; margin-left: 10px; padding: 3px 9px; vertical-align: 0.25em;
-  font-family: var(--font-body); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4;
-  color: var(--cream); background: var(--burgundy); white-space: nowrap;
-}
-.lx-num { font-variant-numeric: tabular-nums; }
-
-/* Cards: flat hairline boxes. */
-.lx-card {
-  position: relative; border: 1px solid var(--line-strong); padding: 24px;
-  transition: border-color var(--dur-micro) var(--ease-out);
-}
+/* On dark */
+.lx-card .lx-btn-outline, .lx-form .lx-btn-outline { background: var(--paper); }
+.is-dark .lx-btn-outline, .lx-card.is-ink .lx-btn-outline, .lx-footer .lx-btn-outline { background: transparent; color: var(--page); border-color: rgba(233, 226, 216, 0.45); }
+.is-dark .lx-btn-ink, .lx-card.is-ink .lx-btn-ink { background: var(--page); border-color: var(--page); color: var(--ink); }
 @media (hover: hover) {
-  .lx-card:hover { border-color: var(--ink); }
+  .is-dark .lx-btn-outline:hover:not(:disabled), .lx-card.is-ink .lx-btn-outline:hover:not(:disabled) { background: var(--page); border-color: var(--page); color: var(--ink); }
+  .is-dark .lx-btn-ink:hover:not(:disabled), .lx-card.is-ink .lx-btn-ink:hover:not(:disabled) { background: var(--gold-soft); border-color: var(--gold-soft); }
+}
+
+/* Round arrow button (sits right next to a pill button, or alone in a card corner) */
+.lx-round {
+  flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--ink); color: #fff; transition: transform var(--dur-ui) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.lx-round.is-light { background: #fff; color: var(--ink); }
+/* A pill button with its round arrow right beside it */
+.lx-pair { display: inline-flex; align-items: center; gap: 4px; }
+@media (hover: hover) {
+  .lx-round:hover, a:hover > .lx-round { transform: rotate(45deg); }
+}
+
+/* Icon-only button (search, menu, close) */
+.lx-icon-btn {
+  flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--card-base); color: var(--ink); cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+@media (hover: hover) { .lx-icon-btn:hover { background: var(--paper-2); } }
+.is-flipped { transform: rotate(180deg); }
+
+/* Text button (Start again) and "View all" links */
+.lx-text-btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-decoration: underline; text-underline-offset: 4px;
+}
+.lx-more-link {
+  display: inline-flex; align-items: center; gap: 0.45em; min-height: 44px; margin-top: 8px;
+  font-size: 0.92rem; font-weight: 500; color: var(--ink);
+}
+.lx-more-link svg { transition: transform var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .lx-more-link:hover svg { transform: translateX(3px); } }
+
+.lx-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 479px) {
+  .lx-actions > .lx-btn { flex: 1 1 100%; }
 }

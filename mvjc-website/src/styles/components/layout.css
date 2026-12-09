@@ -1,0 +1,144 @@
+/* Sections, headings, pills, cards and grids shared by every page. */
+
+/* A section is a rounded shell inside the page gutter.
+   is-paper: light shell; is-plain: no shell (sits on the page); is-dark: charcoal shell.
+   On the home page every section sits inside one large canvas (.lx-canvas), as in the reference. */
+.lx-section { width: min(100% - 2 * var(--gutter), var(--max) + 2 * var(--pad)); margin: 0 auto var(--section-gap); --card: var(--card-base); }
+.lx-section > .lx-shell { padding: calc(var(--pad) * 1.5) var(--pad); }
+.lx-section.is-paper, .lx-section.is-dark { border-radius: var(--r-xl); }
+.lx-section.is-paper { background: var(--paper); }
+.lx-section.is-plain { --card: var(--paper); }
+.lx-section.is-dark { background: var(--char-800); color: var(--on-dark); --card: var(--char-700); --line: var(--line-dark); --text-muted: var(--on-dark-muted); --tone-2: var(--tone-2-dark); }
+.lx-shell { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: auto; }
+
+.lx-canvas {
+  width: min(100% - 2 * var(--gutter), var(--max) + 2 * var(--pad)); margin: 0 auto var(--section-gap);
+  border-radius: var(--r-xl); background: var(--paper);
+}
+.lx-canvas > .lx-section { width: auto; margin: 0; background: none; border-radius: 0; --card: var(--card-base); }
+.lx-canvas > .lx-section > .lx-shell { padding-block: clamp(48px, 7vw, 104px) 0; }
+.lx-canvas > .lx-section:first-child > .lx-shell { padding-top: clamp(28px, 4vw, 56px); }
+.lx-canvas > .lx-section:last-child > .lx-shell { padding-bottom: var(--pad); }
+
+/* Pill label: small, filled, no border. */
+.lx-pill {
+  display: inline-flex; align-items: center; gap: 0.4em; width: fit-content; margin: 0 0 18px; padding: 6px 14px;
+  border-radius: var(--r-pill); background: var(--card-base);
+  font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.005em; color: var(--ink);
+}
+.is-dark .lx-pill, .lx-pill.is-dark { background: var(--char-600); color: var(--on-dark); }
+
+/* Headings: tight sans-serif, medium weight, second part in a softer tone. */
+.lx-display { margin: 0 0 20px; font-size: clamp(2.4rem, 1.3rem + 4.6vw, 4.5rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; }
+.lx-h1 { margin: 0 0 16px; font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.75rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; }
+.lx-h2 { margin: 0; max-width: 16em; font-size: clamp(2rem, 1.2rem + 3.1vw, 3.75rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; }
+.lx-statement { margin: 0; font-size: clamp(1.5rem, 1.05rem + 1.75vw, 2.45rem); font-weight: 500; line-height: 1.16; letter-spacing: -0.035em; }
+.lx-h2-sm { margin: 0 0 14px; font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem); font-weight: 500; letter-spacing: -0.03em; }
+.lx-h3 { margin: 0 0 8px; font-family: var(--font-head); font-size: 1.22rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
+.lx-h4 { margin: 0 0 4px; font-family: var(--font-body); font-size: 1.02rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+.lx-tone-2 { color: var(--tone-2); }
+
+/* Section header.
+   stack: pill, then a large heading set in from the left, with a short right-aligned note beside it.
+   split: pill on the left, a two-tone statement starting a third of the way across. */
+.lx-sh { margin-bottom: clamp(28px, 4vw, 56px); }
+.lx-sh-body { display: grid; gap: 16px; }
+.lx-sh-note { max-width: 40ch; color: var(--ink); font-size: 1rem; line-height: 1.45; }
+@media (min-width: 1024px) {
+  .lx-sh.is-stack .lx-pill { margin-bottom: 26px; }
+  .lx-sh.is-stack .lx-sh-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 48px; padding-left: clamp(0px, 5vw, 64px); }
+  .lx-sh.is-stack .lx-sh-note { justify-self: end; text-align: right; }
+  .lx-sh.is-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); gap: 32px; align-items: start; }
+  .lx-sh.is-split .lx-pill { margin: 6px 0 0; }
+}
+
+/* Cards: very light, no border, no shadow. */
+.lx-card { position: relative; display: block; padding: 22px; border-radius: var(--r-lg); background: var(--card); color: var(--ink); }
+.lx-card p { color: var(--text-muted); }
+.lx-card.is-ink { background: var(--char-800); color: var(--on-dark); --text-muted: var(--on-dark-muted); --line: var(--line-dark); }
+.lx-card.is-ink .lx-card-icon { color: var(--gold); }
+a.lx-card { transition: background-color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out); }
+@media (hover: hover) {
+  a.lx-card:hover { background: color-mix(in srgb, var(--card) 88%, var(--ink)); }
+}
+.lx-card-icon { display: inline-flex; align-items: center; flex: none; margin-bottom: 18px; color: var(--ink); }
+.lx-card-foot { display: flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 22px; }
+
+/* Bento grids */
+.lx-bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+
+/* Photo card. The caption sits at the bottom, or at the top with .is-top. */
+.lx-photo-card { padding: 0; overflow: hidden; min-height: 320px; background: var(--char-800); }
+.lx-photo-card picture, .lx-photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lx-photo-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 9, 0) 45%, rgba(12, 10, 9, 0.7)); }
+.lx-photo-card.is-top::after { background: linear-gradient(0deg, rgba(12, 10, 9, 0) 55%, rgba(12, 10, 9, 0.55)); }
+.lx-photo-card-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  padding: 22px; color: var(--page);
+}
+.lx-photo-card.is-top .lx-photo-card-cap { top: 0; bottom: auto; align-items: flex-start; }
+.lx-photo-card-cap h3, .lx-photo-card-cap p { margin: 0; max-width: 15em; font-family: var(--font-head); font-size: 1.15rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: #fff; }
+.lx-photo-card.is-top .lx-photo-card-cap h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.9rem); letter-spacing: -0.035em; }
+
+/* Figures: a centred row of large numbers. */
+.lx-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(28px, 6vw, 72px); margin-top: clamp(32px, 4vw, 48px); text-align: center; }
+.lx-stats li { flex: 0 1 auto; min-width: 120px; }
+.lx-stat-value { display: block; font-size: clamp(2.3rem, 1.8rem + 1.8vw, 3.1rem); font-weight: 400; line-height: 1; letter-spacing: -0.045em; }
+.lx-stat-label { display: block; margin: 10px auto 0; max-width: 18ch; font-size: 0.95rem; line-height: 1.35; color: var(--text-muted); }
+.lx-trust { width: min(100% - 2 * var(--gutter), var(--max)); margin: 0 auto var(--section-gap); }
+
+/* Chips */
+.lx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lx-chip {
+  display: inline-flex; align-items: center; gap: 0.45em; min-height: 40px; padding: 8px 14px; border: 1px solid transparent;
+  border-radius: var(--r-pill); background: var(--card); font-size: 0.86rem; font-weight: 500; line-height: 1.3; color: var(--ink); cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+@media (pointer: coarse) { .lx-chip { min-height: 44px; } }
+@media (hover: hover) {
+  .lx-chip.is-link:hover, button.lx-chip:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
+}
+.lx-card .lx-chip { background: var(--paper); }
+.is-dark .lx-chip, .lx-card.is-ink .lx-chip { color: var(--on-dark); background: var(--char-600); }
+
+/* Notes, lists, prose */
+.lx-note {
+  display: flex; gap: 10px; align-items: flex-start; margin: 24px 0 0; padding: 14px 18px; border-radius: var(--r-md);
+  background: var(--paper); font-size: 0.92rem; color: var(--text-muted);
+}
+.lx-note svg { flex: none; margin-top: 2px; }
+.lx-points { display: grid; gap: 10px; }
+.lx-points li { display: flex; gap: 10px; align-items: flex-start; }
+.lx-points svg { flex: none; margin-top: 3px; color: var(--gold-text); }
+.lx-defs { display: grid; gap: 12px; }
+.lx-defs div { padding: 16px 18px; border-radius: var(--r-md); background: var(--paper); }
+.lx-defs dt { font-weight: 500; }
+.lx-defs dd { color: var(--text-muted); }
+.lx-prose { max-width: 760px; }
+.lx-prose > * + * { margin-top: 1.1em; }
+.lx-prose .lx-h2-sm { margin-top: 1.6em; }
+.lx-two-col { display: grid; gap: var(--gap); }
+@media (min-width: 768px) { .lx-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* FAQ accordion */
+.lx-faq { display: grid; gap: 10px; }
+.lx-faq-item { border-radius: var(--r-md); background: var(--card); }
+.lx-faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 20px;
+  font-weight: 500; letter-spacing: -0.01em; cursor: pointer; list-style: none;
+}
+.lx-faq-item summary::-webkit-details-marker { display: none; }
+.lx-faq-item summary svg { flex: none; transition: transform var(--dur-ui) var(--ease-out); }
+.lx-faq-item[open] summary svg { transform: rotate(180deg); }
+.lx-faq-a { padding: 0 20px 20px; color: var(--text-muted); }
+.lx-faq-a .lx-chips { margin-top: 12px; }
+.lx-section.is-plain .lx-faq-item { background: var(--paper); }
+
+/* Closing call to action */
+.lx-cta-grid { display: grid; gap: 32px; align-items: start; }
+.lx-cta .lx-sh { margin-bottom: 18px; }
+.lx-cta-text { max-width: 46ch; margin-bottom: 26px; color: var(--on-dark-muted); }
+@media (min-width: 1024px) {
+  .lx-cta-grid.has-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; }
+  .lx-cta .lx-sh.is-stack .lx-sh-body { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,58 +1,26 @@
-/* Call + WhatsApp, always within reach (components/layout/QuickActions.jsx).
-   Under 768px: a fixed bottom bar with two equal buttons, above the home indicator.
-   768px and up: a floating stack at the bottom right; the label slides out on hover or focus.
-   WhatsApp: charcoal, gold text, thin gold border. Call: gold with dark ink text. */
-:root { --bar-h: 56px; }
-.lx-quick {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
-  display: grid; grid-template-columns: 1fr 1fr;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--char-800); box-shadow: 0 -10px 24px -18px rgba(12, 10, 9, 0.7);
+/* Call · WhatsApp · Enquire bar (phones) and the round WhatsApp button (wider screens). */
+.lx-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: grid; grid-template-columns: repeat(2, 1fr);
+  height: calc(var(--bar-h) + env(safe-area-inset-bottom)); padding: 0 0 env(safe-area-inset-bottom);
+  gap: 0; background: var(--char-800); box-shadow: 0 -8px 24px -10px rgba(12, 10, 9, 0.35);
 }
-.lx-qa {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
-  height: var(--bar-h); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-ui) var(--ease-spring);
+.lx-bar-item {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+  border: 0; border-radius: 0; background: none; color: var(--on-dark); font-size: 1rem; font-weight: 500; cursor: pointer;
 }
-.lx-qa:active { transform: scale(0.97); transition-duration: 90ms; }
-.lx-qa:focus-visible { outline-offset: -4px; }
-.lx-qa-wa { background: var(--char-800); color: var(--logo-gold); border-top: 1px solid var(--logo-gold); }
-.lx-qa-wa:focus-visible { outline-color: var(--logo-gold); }
-.lx-qa-call { background: var(--logo-gold); color: var(--ink); border-top: 1px solid var(--logo-gold); }
-.lx-qa-icon { position: relative; display: grid; place-items: center; width: 24px; height: 24px; flex: none; }
-
-/* A soft gold ring on the WhatsApp icon, once every 6 seconds. */
-.lx-qa-wa .lx-qa-icon::after {
-  content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid var(--logo-gold);
-  opacity: 0; animation: lx-ring 6s var(--ease-out) 3s infinite;
-}
-@keyframes lx-ring {
-  0% { opacity: 0.7; transform: scale(0.8); }
-  22%, 100% { opacity: 0; transform: scale(1.7); }
-}
-
+.lx-bar-item.is-wa { background: var(--char-800); color: var(--gold); }
+.lx-bar-item.is-call { background: var(--gold); color: var(--ink); }
+.lx-bar-item:focus-visible { outline-color: var(--gold); outline-offset: -2px; }
+.lx-float-wa { display: none; }
 @media (min-width: 768px) {
-  :root { --bar-h: 0px; }
-  .lx-quick {
-    left: auto; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 0;
-    background: none; box-shadow: none;
+  .lx-bar { display: none; }
+  .lx-float-wa {
+    position: fixed; right: 24px; bottom: 24px; z-index: 80; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+    background: var(--char-800); color: var(--gold); box-shadow: 0 16px 36px -14px rgba(12, 10, 9, 0.6);
+    transition: transform var(--dur-ui) var(--ease-out);
   }
-  .lx-qa { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--logo-gold); box-shadow: 0 12px 26px -14px rgba(12, 10, 9, 0.6); }
-  .lx-qa-wa .lx-qa-icon::after { inset: -16px; }
-  .lx-qa-label {
-    position: absolute; right: calc(100% + 10px); top: 50%; padding: 7px 12px;
-    font-size: 0.8rem; font-weight: 500; white-space: nowrap; color: var(--cream); background: var(--ink); border-radius: var(--radius);
-    opacity: 0; transform: translate(8px, -50%); pointer-events: none;
-    transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-  }
-  .lx-qa:focus-visible { outline-offset: 3px; outline-color: var(--ink); }
-  .lx-qa:focus-visible .lx-qa-label { opacity: 1; transform: translate(0, -50%); }
+  .lx-float-wa::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgba(201, 164, 106, 0.6); border-radius: 50%; animation: lx-ring 2.6s var(--ease-out) infinite; }
+  .lx-float-wa:focus-visible { outline-color: var(--ink); }
 }
-@media (min-width: 768px) and (hover: hover) {
-  .lx-qa:hover { transform: translateY(-2px); transition-duration: var(--dur-micro); }
-  .lx-qa:hover .lx-qa-label { opacity: 1; transform: translate(0, -50%); }
-  .lx-qa-wa:hover { background: var(--ink); }
-  .lx-qa-call:hover { background: #d8b780; }
-}
+@media (hover: hover) { .lx-float-wa:hover { transform: translateY(-3px); } }
+@keyframes lx-ring { from { opacity: 0.9; transform: scale(0.9); } to { opacity: 0; transform: scale(1.25); } }

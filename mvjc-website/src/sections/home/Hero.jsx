@@ -1,68 +1,34 @@
-import { useRef } from "react";
-import { SITE, WHATSAPP_MESSAGES } from "@/config/site.js";
+import { Link } from "react-router-dom";
 import { HERO } from "@/data/home.js";
-import { whatsappHref } from "@/lib/contact-links.js";
-import { useScrollProgress } from "@/motion";
-import useMediaQuery from "@/hooks/useMediaQuery.js";
-import useOpenEnquiry from "@/hooks/useOpenEnquiry.js";
-import HeroPhoto from "@/components/ui/HeroPhoto.jsx";
-import { Arrow, ChevronDown, WhatsAppIcon } from "@/components/ui/Icons.jsx";
-import WarningQuestion from "@/sections/home/WarningQuestion.jsx";
+import { Pill, TwoTone } from "@/components/ui/Section.jsx";
+import QuickEnquiry from "@/components/forms/QuickEnquiry.jsx";
+import Icon from "@/components/ui/Icon.jsx";
+import { PairLink } from "@/components/ui/ArrowLink.jsx";
 
-// 1. Hero: a full-width dark photograph with the header over it. The headline sits top left in
-// large capitals with its middle line stepped in, the short description top right, the rotating
-// question in a hairline box bottom left and the two actions bottom right.
-// Page-load order: headline lines, description, question, actions.
+// 3.1 Hero (brief): pill, the headline in two tones, the brief's text, the buttons (a black pill
+// with its round arrow, then a light pill), the trust line, and the quick enquiry card.
 export default function Hero() {
-  const ref = useRef(null);
-  const mediaRef = useRef(null);
-  const desktop = useMediaQuery("(min-width: 1024px)");
-  const openEnquiry = useOpenEnquiry();
-
-  // Desktop only: the photograph drifts down a little as the hero scrolls away.
-  useScrollProgress(ref, {
-    mode: "exit",
-    enabled: desktop,
-    still: 0,
-    onChange(p) {
-      if (mediaRef.current) mediaRef.current.style.transform = `translate3d(0, ${(56 * p).toFixed(1)}px, 0)`;
-    },
-  });
-
   return (
-    <section className="lx-hero lx-hero-home lx-dark" data-hero data-dark ref={ref}>
-      <div className="lx-hero-media" ref={mediaRef}>
-        <HeroPhoto name="home" className="lx-enter-photo" />
-      </div>
-
-      <div className="lx-container lx-hero-inner">
-        <div className="lx-hero-top">
-          <div>
-            <p className="lx-label lx-hero-caption lx-enter" style={{ "--d": "80ms" }}>{HERO.caption}</p>
-            <h1 className="lx-display" aria-label={SITE.tagline}>
-              {HERO.lines.map((line, i) => (
-                <span key={line} className="lx-enter-line" style={{ "--d": `${120 + i * 80}ms` }} aria-hidden="true">
-                  <span>{line}</span>
-                </span>
-              ))}
+    <section className="lx-section lx-hero" aria-labelledby="page-title">
+      <div className="lx-shell">
+        <div className="lx-hero-grid">
+          <div className="lx-hero-main">
+            <p className="lx-pill lx-enter">{HERO.label}</p>
+            <h1 id="page-title" className="lx-display lx-enter" style={{ "--d": "60ms" }}>
+              <TwoTone parts={HERO.headlineParts} />
             </h1>
+            <p className="lx-hero-text lx-enter" style={{ "--d": "120ms" }}>{HERO.text}</p>
+            <div className="lx-actions lx-enter" style={{ "--d": "180ms" }}>
+              <PairLink to="/consultation">{HERO.primary}</PairLink>
+              <Link to="/services" className="lx-btn lx-btn-outline">{HERO.secondary}</Link>
+            </div>
+            <p className="lx-hero-trust lx-enter" style={{ "--d": "240ms" }}>
+              <Icon name="users" size={18} /> {HERO.trust}
+            </p>
           </div>
-          <p className="lx-hero-sub lx-enter" style={{ "--d": "300ms" }}>{HERO.sub}</p>
-        </div>
-
-        <div className="lx-hero-bottom">
-          <WarningQuestion className="lx-enter" style={{ "--d": "360ms" }} />
-          <div className="lx-hero-cta lx-enter" style={{ "--d": "420ms" }}>
-            <button type="button" className="lx-btn lx-btn-outline" onClick={() => openEnquiry()}>
-              Book a Free Consultation <Arrow />
-            </button>
-            <a className="lx-btn lx-btn-outline" href={whatsappHref(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp with ${SITE.shortName}`}>
-              <WhatsAppIcon size={16} /> Chat on WhatsApp
-            </a>
+          <div className="lx-hero-form lx-enter" style={{ "--d": "200ms" }}>
+            <QuickEnquiry title={HERO.formTitle} text={HERO.formText} />
           </div>
-          <a className="lx-hero-scroll lx-enter" href="#about" style={{ "--d": "480ms" }}>
-            Scroll to explore <ChevronDown />
-          </a>
         </div>
       </div>
     </section>

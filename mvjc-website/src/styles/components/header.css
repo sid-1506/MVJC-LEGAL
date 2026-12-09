@@ -1,75 +1,105 @@
-/* Header: transparent over the dark photograph (gold logo), then a paper bar with blur (dark ink logo).
-   The two states cross-fade with opacity. */
-.lx-header { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h); color: var(--ink); }
-.lx-header-bg {
-  position: absolute; inset: 0; opacity: 0;
-  background: rgba(241, 236, 229, 0.92); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid var(--line);
-  transition: opacity var(--dur-ui) var(--ease-out);
-}
-.lx-header.is-solid .lx-header-bg { opacity: 1; }
-.lx-header.is-menu-open .lx-header-bg { background: var(--cream); border-bottom-color: transparent; }
-.lx-header-inner {
-  position: relative; width: min(100% - 2 * var(--pad), var(--max)); height: 100%; margin-inline: auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+/* Header (components/layout/Header.jsx): the paper bar with the brand, links,
+   search and the consultation button. Sticks to the top. */
+.lx-header { position: sticky; top: 0; z-index: 90; }
+
+.lx-navbar { background: rgba(238, 233, 226, 0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out); }
+.lx-header.is-scrolled .lx-navbar { border-bottom-color: var(--line); box-shadow: 0 8px 24px -20px rgba(22, 17, 15, 0.4); }
+.lx-navbar-in {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h);
+  width: min(100% - 2 * var(--gutter), var(--max) + 2 * var(--pad)); margin-inline: auto; padding-inline: 6px;
 }
 
-/* Logo: the supplied SVG files, only scaled. Both colour versions are stacked and cross-fade. */
-.lx-brand { display: block; flex: none; }
-.lx-brand img { transition: opacity var(--dur-ui) var(--ease-out); }
-.lx-brand-dark { opacity: 0; }
-.is-solid .lx-brand-dark { opacity: 1; }
-.is-solid .lx-brand-gold { opacity: 0; }
-.is-solid .lx-sweep-mask { display: none; }
-
-/* 768px and up: the horizontal logo. The file has clear space around the artwork, so it is
-   pulled left by that amount to line up with the page edge. */
-.lx-brand-full { position: relative; display: block; height: 60px; aspect-ratio: 898 / 360; margin-left: -10px; }
-.lx-brand-full img { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* Under 768px: the icon-only mark with "MVJC" beside it (the full logo's small line is not readable). */
-.lx-brand-compact { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-.lx-brand-icon { position: relative; width: 40px; height: 40px; flex: none; }
-.lx-brand-icon img { position: absolute; max-width: none; }
-.lx-brand-icon .lx-brand-gold { inset: -8px; width: 56px; height: 56px; }
-.lx-brand-icon .lx-brand-dark { inset: 1px; width: 38px; height: 38px; border-radius: var(--radius); }
-.lx-brand-name { font-family: var(--font-brand); font-weight: 700; font-size: 1.3rem; letter-spacing: 0.1em; line-height: 1; color: var(--ink); }
-.is-clear .lx-brand-name { color: var(--logo-gold); }
-
-.lx-nav, .lx-nav-cta { display: none; }
-
-/* Hamburger that morphs into an X */
-.lx-toggle {
-  width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; color: var(--ink);
-}
-.is-clear .lx-toggle { color: var(--cream); }
-.lx-bars { position: relative; display: block; width: 22px; height: 14px; }
-.lx-bars span {
-  position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 1px; background: currentColor;
-  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
-}
-.lx-bars span:nth-child(1) { top: 0; }
-.lx-bars span:nth-child(2) { top: 6.25px; }
-.lx-bars span:nth-child(3) { top: 12.5px; }
-.lx-toggle.is-open .lx-bars span:nth-child(1) { transform: translateY(6.25px) rotate(45deg); }
-.lx-toggle.is-open .lx-bars span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
-.lx-toggle.is-open .lx-bars span:nth-child(3) { transform: translateY(-6.25px) rotate(-45deg); }
-
+/* Brand lockup (components/ui/BrandMark.jsx) */
+.lx-header-brand { display: inline-flex; min-height: 44px; align-items: center; }
+.lx-brandmark { display: inline-flex; align-items: center; gap: 10px; }
+.lx-brandmark-icon { width: 40px; height: 40px; }
+.lx-brandmark-text { display: flex; flex-direction: column; line-height: 1.05; }
+.lx-brandmark-name { font-family: var(--font-brand); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.08em; color: var(--burgundy); }
+.lx-brandmark-sub { margin-top: 3px; font-family: var(--font-body); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.lx-brandmark-meaning { margin-top: 8px; font-family: var(--font-brand); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.lx-brandmark.is-dark .lx-brandmark-name { color: var(--gold); }
+.lx-brandmark.is-dark .lx-brandmark-sub { color: var(--on-dark-muted); }
 @media (min-width: 1024px) {
-  .lx-brand-full { height: 78px; margin-left: -13px; }
-  .lx-nav { display: flex; align-items: center; gap: 32px; }
-  .lx-nav a {
-    position: relative; padding: 14px 0; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--ink); transition: color var(--dur-micro) var(--ease-out);
-  }
-  .lx-nav a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor;
-    transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-ui) var(--ease-out);
-  }
-  .lx-nav a:hover::after, .lx-nav a.active::after { transform: none; }
-  .is-clear .lx-nav a { color: var(--cream); }
-  .lx-nav-cta { display: inline-flex; }
-  .is-clear .lx-nav-cta { color: var(--cream); }
-  .lx-toggle { display: none; }
+  .lx-brandmark-icon { width: 46px; height: 46px; }
+  .lx-brandmark-name { font-size: 1.45rem; }
 }
+
+/* Main links (1024px and up) */
+.lx-nav { display: none; }
+.lx-nav > ul { display: flex; align-items: center; gap: 2px; }
+.lx-nav-link {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill);
+  font-size: 0.93rem; font-weight: 500; color: var(--ink); transition: background-color var(--dur-micro) var(--ease-out);
+}
+.lx-nav-link.active { background: var(--paper); }
+@media (hover: hover) { .lx-nav-link:hover { background: var(--paper); } }
+.lx-nav-mega { display: flex; align-items: center; }
+.lx-nav-mega .lx-nav-link { padding-right: 4px; }
+.lx-nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink); cursor: pointer; }
+.lx-nav-toggle svg { transition: transform var(--dur-ui) var(--ease-out); }
+.lx-nav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.lx-header-actions { display: flex; align-items: center; gap: 8px; }
+.lx-header-cta { display: none; }
+@media (min-width: 1024px) {
+  .lx-nav { display: block; }
+  .lx-menu-btn { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .lx-nav-link { padding: 0 9px; font-size: 0.88rem; }
+  .lx-brandmark-sub { display: none; }
+}
+
+/* Mega menu */
+.lx-mega {
+  position: absolute; left: 0; right: 0; top: calc(100% - 6px); z-index: 5; padding-top: 6px;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity var(--dur-ui-exit) var(--ease-in), transform var(--dur-ui-exit) var(--ease-in), visibility 0s var(--dur-ui-exit);
+}
+.lx-mega.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s; }
+.lx-mega-in { padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); box-shadow: 0 30px 60px -30px rgba(22, 17, 15, 0.35); }
+.lx-mega-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.lx-mega-col { display: grid; gap: 26px; align-content: start; }
+.lx-mega-title { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 6px; font-family: var(--font-head); font-size: 1.08rem; font-weight: 500; line-height: 1.2; }
+.lx-mega-title svg { flex: none; color: var(--gold-text); }
+.lx-mega-cat ul a { display: block; padding: 4px 0; font-size: 0.88rem; color: var(--text-muted); transition: color var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .lx-mega-cat ul a:hover, .lx-mega-title:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+.lx-mega-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.84rem; font-weight: 500; }
+.lx-mega-journeys { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.lx-mega-journeys-label { margin: 0 6px 0 0; font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
+.lx-mega-journeys ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.lx-mega-journeys ul a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: 0.86rem; font-weight: 500; }
+@media (hover: hover) { .lx-mega-journeys ul a:hover { background: var(--ink); border-color: var(--ink); color: var(--page); } }
+.lx-mega-every { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.9rem; font-weight: 500; }
+@media (max-width: 1023px) { .lx-mega { display: none; } }
+
+/* Menu panel under 1024px */
+.lx-mmenu {
+  position: fixed; left: 0; right: 0; top: var(--header-h); bottom: 0; z-index: 89; overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px var(--gutter) calc(24px + env(safe-area-inset-bottom)); background: var(--page);
+  opacity: 0; visibility: hidden; transform: translateY(-10px);
+  transition: opacity var(--dur-ui-exit) var(--ease-in), transform var(--dur-ui-exit) var(--ease-in), visibility 0s var(--dur-ui-exit);
+}
+.lx-mmenu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s; }
+.lx-mmenu-list > li { border-bottom: 1px solid var(--line); }
+.lx-mmenu-row { display: flex; align-items: center; justify-content: space-between; }
+.lx-mmenu-link { display: flex; align-items: center; min-height: 56px; padding: 0 6px; font-family: var(--font-head); font-size: 1.4rem; font-weight: 500; }
+.lx-mmenu-link.active { color: var(--gold-text); }
+.lx-mmenu-sub { padding: 0 0 12px; }
+.lx-mmenu-cat { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 6px; border: 0; background: none; text-align: left; font-weight: 500; cursor: pointer; }
+.lx-mmenu-cat span { flex: 1; }
+.lx-mmenu-cat svg:first-child { color: var(--gold-text); }
+.lx-mmenu-items { padding: 0 0 8px 34px; }
+.lx-mmenu-items a { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; font-size: 0.95rem; color: var(--text-muted); }
+.lx-mmenu-items .lx-mmenu-all { font-weight: 500; color: var(--ink); }
+.lx-mmenu-foot { display: grid; gap: 10px; margin-top: 22px; }
+.lx-mmenu-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lx-mmenu-meaning { margin: 10px 0 0; text-align: center; font-family: var(--font-brand); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); }
+@media (min-width: 1024px) { .lx-mmenu { display: none; } }
+
+/* Breadcrumbs */
+.lx-crumbs { margin-bottom: 22px; font-size: 0.86rem; color: var(--text-muted); }
+.lx-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.lx-crumbs li { display: inline-flex; align-items: center; gap: 6px; }
+.lx-crumbs a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+.lx-crumbs [aria-current] { color: var(--ink); font-weight: 500; }

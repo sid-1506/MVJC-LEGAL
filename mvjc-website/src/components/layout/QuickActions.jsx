@@ -1,21 +1,30 @@
-import { SITE, WHATSAPP_MESSAGES } from "@/config/site.js";
-import { telHref, whatsappHref } from "@/lib/contact-links.js";
-import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons.jsx";
+import { SITE } from "@/config/site.js";
+import { telHref, whatsappAbout } from "@/lib/contact-links.js";
+import useRouteInfo from "@/hooks/useRouteInfo.js";
+import Icon from "@/components/ui/Icon.jsx";
 
-// Call and WhatsApp on every page.
-// Mobile (under 768px): a fixed bottom bar with two equal buttons.
-// Desktop: a floating stack at the bottom right, WhatsApp above Call; labels show on hover.
-// WhatsApp: burgundy with gold text and a thin gold border. Call: gold with dark ink text.
+// Always within reach (brief, section 7). Phones: a bar along the bottom with WhatsApp and
+// Call Now. Wider screens: a round WhatsApp button in the corner. The WhatsApp message names the
+// page the visitor is on ("Hi, I'd like to know about Trademark Registration.").
 export default function QuickActions() {
+  const route = useRouteInfo();
+  const topic = ["home", "notFound", "thanks", "contact", "consultation", "legal"].includes(route.kind) ? null : route.name;
+  const wa = whatsappAbout(topic);
+
   return (
     <nav className="lx-quick" aria-label="Quick contact">
-      <a className="lx-qa lx-qa-wa" href={whatsappHref(WHATSAPP_MESSAGES.general)} target="_blank" rel="noopener noreferrer" aria-label={`Chat with ${SITE.shortName} on WhatsApp`}>
-        <span className="lx-qa-icon"><WhatsAppIcon size={22} /></span>
-        <span className="lx-qa-label">WhatsApp</span>
-      </a>
-      <a className="lx-qa lx-qa-call" href={telHref} aria-label={`Call now: ${SITE.phone}`}>
-        <span className="lx-qa-icon"><PhoneIcon size={22} /></span>
-        <span className="lx-qa-label">Call Now</span>
+      <div className="lx-bar">
+        <a href={wa} className="lx-bar-item is-wa" target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={22} />
+          <span>WhatsApp</span>
+        </a>
+        <a href={telHref} className="lx-bar-item is-call">
+          <Icon name="phone" size={22} />
+          <span>Call Now</span>
+        </a>
+      </div>
+      <a href={wa} className="lx-float-wa" target="_blank" rel="noopener noreferrer" aria-label={`Chat with ${SITE.shortName} on WhatsApp`}>
+        <Icon name="whatsapp" size={26} />
       </a>
     </nav>
   );
