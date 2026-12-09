@@ -29,7 +29,9 @@ export default function MobileMenu({ open, onClose, toggleRef }) {
                     <Icon name="chevronDown" size={20} className={services ? "is-flipped" : ""} />
                   </button>
                 </div>
-                <ul id="lx-mmenu-services" className="lx-mmenu-sub" hidden={!services}>
+                <div className={`lx-acc ${services ? "is-open" : ""}`} {...(services ? {} : { inert: "" })}>
+                <div className="lx-acc-in">
+                <ul id="lx-mmenu-services" className="lx-mmenu-sub">
                   {CATEGORIES.map((c) => {
                     const isOpen = category === c.id;
                     return (
@@ -39,7 +41,9 @@ export default function MobileMenu({ open, onClose, toggleRef }) {
                           <span>{c.name}</span>
                           <Icon name="chevronDown" size={16} className={isOpen ? "is-flipped" : ""} />
                         </button>
-                        <ul className="lx-mmenu-items" hidden={!isOpen}>
+                        <div className={`lx-acc ${isOpen ? "is-open" : ""}`} {...(isOpen ? {} : { inert: "" })}>
+                        <div className="lx-acc-in">
+                        <ul className="lx-mmenu-items">
                           {c.menu.map(([label, target]) => (
                             <li key={label}>
                               <Link to={menuHref(c.id, target)}>{label}</Link>
@@ -51,10 +55,14 @@ export default function MobileMenu({ open, onClose, toggleRef }) {
                             </Link>
                           </li>
                         </ul>
+                        </div>
+                        </div>
                       </li>
                     );
                   })}
                 </ul>
+                </div>
+                </div>
               </li>
             ) : (
               <li key={l.to}>

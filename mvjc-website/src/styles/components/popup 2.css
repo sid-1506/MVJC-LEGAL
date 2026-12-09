@@ -1,0 +1,89 @@
+/* Callback popup (components/layout/AgentPopup.jsx): a dark hairline card with a gold start to
+   its top rule, like the question box in the hero.
+   Under 768px: a small note above the Call / WhatsApp bar; the form unfolds when asked for.
+   768px and up: the card with its form, bottom left, clear of the floating buttons. */
+.lx-popup {
+  position: fixed; left: 10px; right: 10px; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + 10px); z-index: 85;
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - var(--header-h) - var(--bar-h) - env(safe-area-inset-bottom) - 22px);
+  max-height: calc(100dvh - var(--header-h) - var(--bar-h) - env(safe-area-inset-bottom) - 22px);
+  color: var(--on-dark); background: var(--char-800); border: 1px solid rgba(228, 220, 208, 0.16); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.7);
+  animation: lx-popup-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+.lx-popup:focus { outline: none; }
+.lx-popup.is-closing { animation: lx-popup-out 240ms var(--ease-in) both; }
+@keyframes lx-popup-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes lx-popup-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(16px); } }
+@keyframes lx-popup-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.lx-popup-head { display: flex; align-items: center; gap: 12px; padding: 8px 4px 8px 14px; border-bottom: 1px solid var(--line-dark); flex: none; }
+.lx-popup-head > div { flex: 1; min-width: 0; }
+.lx-popup-avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--char-600); }
+.lx-popup-avatar img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.lx-popup-online { position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; background: #6fbf73; border: 2px solid var(--char-800); }
+.lx-popup-name { margin: 0; font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--page); }
+.lx-popup-status { margin: 1px 0 0; font-size: 0.66rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); }
+.lx-popup-close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--page); cursor: pointer; }
+
+.lx-popup-body { padding: 14px 14px 16px; overflow-y: auto; overscroll-behavior: contain; }
+
+/* The message: a note with a gold rule on its left. The dots sit over it while it "types". */
+.lx-popup-msg { position: relative; padding-left: 12px; border-left: 2px solid var(--gold); animation: lx-popup-rise 420ms var(--ease-out) 140ms both; }
+.lx-popup-msg p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--page); transition: opacity 320ms var(--ease-out); }
+.lx-popup-msg p.is-waiting { opacity: 0; }
+.lx-typing { position: absolute; left: 12px; top: 8px; display: inline-flex; gap: 5px; }
+.lx-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: lx-typing 900ms var(--ease-in-out) infinite; }
+.lx-typing i:nth-of-type(2) { animation-delay: 140ms; }
+.lx-typing i:nth-of-type(3) { animation-delay: 280ms; }
+@keyframes lx-typing { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+/* Parts that fold: the "Fill the form" button (phones) and the form itself. */
+.lx-popup-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 460ms cubic-bezier(0.22, 1, 0.36, 1); }
+.lx-popup-fold > div { min-height: 0; overflow: hidden; transition: opacity 300ms var(--ease-out) 120ms, visibility 0s; }
+.lx-popup-fold[inert] { grid-template-rows: 0fr; }
+.lx-popup-fold[inert] > div { opacity: 0; visibility: hidden; transition: opacity 140ms var(--ease-in), visibility 0s 460ms; }
+.lx-popup-open { width: 100%; margin-top: 14px; }
+.lx-popup-open-icon { width: 12px; height: 12px; transform: rotate(180deg); }
+
+/* The form, on the dark card. */
+.lx-popup-form { display: grid; gap: 10px; padding: 14px 0 1px; }
+.lx-popup.is-full .lx-popup-form > * { animation: lx-popup-rise 420ms var(--ease-out) both; }
+.lx-popup.is-full .lx-popup-form > :nth-child(1) { animation-delay: 200ms; }
+.lx-popup.is-full .lx-popup-form > :nth-child(2) { animation-delay: 250ms; }
+.lx-popup.is-full .lx-popup-form > :nth-child(3) { animation-delay: 300ms; }
+.lx-popup.is-full .lx-popup-form > :nth-child(n + 4) { animation-delay: 350ms; }
+.lx-popup .lx-field > label { color: var(--on-dark); }
+.lx-popup .lx-field input, .lx-popup .lx-field select { color: var(--page); background-color: var(--char-700); border-color: rgba(228, 220, 208, 0.32); color-scheme: dark; }
+.lx-popup .lx-field input::placeholder { color: var(--on-dark-muted); }
+.lx-popup .lx-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F1ECE5' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.lx-popup .lx-field select option { color: var(--page); background: var(--char-700); }
+.lx-popup .lx-field input:focus-visible, .lx-popup .lx-field select:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 164, 106, 0.25); }
+.lx-popup .lx-field input:-webkit-autofill { -webkit-text-fill-color: var(--page); caret-color: var(--page); box-shadow: 0 0 0 100px var(--char-700) inset; }
+.lx-popup .lx-field [aria-invalid="true"] { border-color: var(--error-on-dark); }
+.lx-popup .lx-field-error { color: var(--error-on-dark); }
+.lx-popup .lx-status.is-error { background: rgba(244, 176, 165, 0.12); color: var(--error-on-dark); }
+.lx-popup .lx-status-alt { color: var(--on-dark); }
+.lx-popup .lx-consent-wrap { margin: 2px 0 0; }
+.lx-popup .lx-consent { font-size: 0.8rem; color: var(--on-dark); }
+.lx-popup .lx-consent a { color: var(--gold-soft); }
+.lx-popup .lx-consent input { accent-color: var(--gold); color-scheme: dark; }
+.lx-popup-form .lx-status { margin: 0; }
+.lx-popup-send { width: 100%; margin-top: 2px; }
+
+@media (min-width: 768px) {
+  .lx-popup {
+    left: 24px; right: auto; bottom: 24px; width: 360px;
+    max-height: min(640px, calc(100vh - var(--header-h) - 48px));
+  }
+  .lx-popup-head { padding: 10px 6px 10px 18px; }
+  .lx-popup-body { padding: 18px 18px 20px; }
+  .lx-popup-form { gap: 12px; padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-popup, .lx-popup.is-closing, .lx-popup-msg, .lx-popup.is-full .lx-popup-form > *, .lx-typing i { animation: none; }
+  .lx-popup-fold, .lx-popup-fold > div, .lx-popup-msg p { transition: none; }
+}

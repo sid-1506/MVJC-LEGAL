@@ -119,7 +119,7 @@ export default function Header() {
                 aria-label={menu ? "Close menu" : "Open menu"}
                 onClick={() => setMenu((m) => !m)}
               >
-                <Icon name={menu ? "close" : "menu"} size={22} />
+                <Icon key={menu ? "close" : "menu"} name={menu ? "close" : "menu"} size={22} className="lx-menu-ico" />
               </button>
             </div>
           </div>

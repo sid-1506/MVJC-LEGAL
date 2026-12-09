@@ -77,10 +77,27 @@
 .lx-mmenu {
   position: fixed; left: 0; right: 0; top: var(--header-h); bottom: 0; z-index: 89; overflow-y: auto; overscroll-behavior: contain;
   padding: 12px var(--gutter) calc(24px + env(safe-area-inset-bottom)); background: var(--page);
-  opacity: 0; visibility: hidden; transform: translateY(-10px);
-  transition: opacity var(--dur-ui-exit) var(--ease-in), transform var(--dur-ui-exit) var(--ease-in), visibility 0s var(--dur-ui-exit);
+  visibility: hidden; clip-path: inset(0 0 100% 0); transform: translateY(-8px);
+  transition: clip-path var(--dur-ui-exit) var(--ease-in), transform var(--dur-ui-exit) var(--ease-in), visibility 0s var(--dur-ui-exit);
 }
-.lx-mmenu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s; }
+.lx-mmenu.is-open { visibility: visible; clip-path: inset(0 0 0 0); transform: none; transition: clip-path 520ms var(--ease-out), transform 520ms var(--ease-out), visibility 0s; }
+/* Links, then the buttons, rise in one after another once the panel is opening. */
+.lx-mmenu-list > li, .lx-mmenu-foot > * { opacity: 0; transform: translateY(14px); transition: opacity var(--dur-micro) var(--ease-in), transform var(--dur-micro) var(--ease-in); }
+.lx-mmenu.is-open .lx-mmenu-list > li, .lx-mmenu.is-open .lx-mmenu-foot > * {
+  opacity: 1; transform: none; transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out); transition-delay: calc(90ms + var(--n, 0) * 55ms);
+}
+.lx-mmenu-list > li:nth-child(1) { --n: 0; } .lx-mmenu-list > li:nth-child(2) { --n: 1; } .lx-mmenu-list > li:nth-child(3) { --n: 2; }
+.lx-mmenu-list > li:nth-child(4) { --n: 3; } .lx-mmenu-list > li:nth-child(5) { --n: 4; } .lx-mmenu-list > li:nth-child(6) { --n: 5; }
+.lx-mmenu-foot > :nth-child(1) { --n: 6; } .lx-mmenu-foot > :nth-child(2) { --n: 7; } .lx-mmenu-foot > :nth-child(3) { --n: 8; }
+/* Accordions open by growing their height. */
+.lx-acc { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
+.lx-acc.is-open { grid-template-rows: 1fr; opacity: 1; }
+.lx-acc-in { min-height: 0; overflow: hidden; }
+.lx-mmenu .lx-icon-btn svg, .lx-mmenu-cat svg:last-child { transition: transform var(--dur-ui) var(--ease-out); }
+.lx-mmenu .lx-icon-btn svg.is-flipped, .lx-mmenu-cat svg.is-flipped { transform: rotate(180deg); }
+/* The menu button's icon turns in when it swaps between the bars and the cross. */
+.lx-menu-ico { animation: lx-ico-in 360ms var(--ease-out) both; }
+@keyframes lx-ico-in { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } to { opacity: 1; transform: none; } }
 .lx-mmenu-list > li { border-bottom: 1px solid var(--line); }
 .lx-mmenu-row { display: flex; align-items: center; justify-content: space-between; }
 .lx-mmenu-link { display: flex; align-items: center; min-height: 56px; padding: 0 6px; font-family: var(--font-head); font-size: 1.4rem; font-weight: 500; }
