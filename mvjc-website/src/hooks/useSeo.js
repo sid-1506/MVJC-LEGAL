@@ -1,5 +1,7 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { SITE } from "@/config/site.js";
+import { routeForPath } from "@shared/routes.js";
 
 function setMeta(selector, attr, value) {
   let el = document.head.querySelector(selector);
@@ -12,17 +14,23 @@ function setMeta(selector, attr, value) {
   el.setAttribute(attr, value);
 }
 
-// Sets the page title, description and Open Graph tags for one page (a PAGES entry).
-export default function useSeo({ title, description, path }) {
+// Keeps the title, description, canonical link and Open Graph tags in step with the address while
+// the visitor moves between pages. The first load already has them in its HTML (shared/seo.js).
+export default function useSeo() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    document.title = title;
-    setMeta('meta[name="description"]', "content", description);
-    setMeta('meta[property="og:title"]', "content", title);
-    setMeta('meta[property="og:description"]', "content", description);
-    setMeta('meta[name="twitter:title"]', "content", title);
-    setMeta('meta[name="twitter:description"]', "content", description);
+    const route = routeForPath(pathname);
+    document.title = route.title;
+    setMeta('meta[name="description"]', "content", route.description);
+    setMeta('meta[property="og:title"]', "content", route.title);
+    setMeta('meta[property="og:description"]', "content", route.description);
+    setMeta('meta[name="twitter:title"]', "content", route.title);
+    setMeta('meta[name="twitter:description"]', "content", route.description);
+    const robots = document.head.querySelector('meta[name="robots"]');
+    if (route.noindex) setMeta('meta[name="robots"]', "content", "noindex");
+    else robots?.remove();
     // The public address: SITE.url once the client provides it, otherwise the one being visited.
-    const url = (SITE.url || window.location.origin).replace(/\/$/, "") + path;
+    const url = (SITE.url || window.location.origin).replace(/\/$/, "") + route.path;
     setMeta('meta[property="og:url"]', "content", url);
     let link = document.head.querySelector('link[rel="canonical"]');
     if (!link) {
@@ -31,5 +39,5 @@ export default function useSeo({ title, description, path }) {
       document.head.appendChild(link);
     }
     link.href = url;
-  }, [title, description, path]);
+  }, [pathname]);
 }

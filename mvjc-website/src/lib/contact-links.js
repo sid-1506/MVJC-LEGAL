@@ -8,6 +8,6 @@ export const mailtoHref = SITE.email ? `mailto:${SITE.email}` : null;
 export const whatsappHref = (message = WHATSAPP_MESSAGES.general) =>
   `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-// WhatsApp link for one service: its own message from config, or the general template.
-export const serviceWhatsappHref = (service) =>
-  whatsappHref(service.whatsapp || WHATSAPP_MESSAGES.service.replace("{service}", service.title || service.name));
+// WhatsApp link whose message names the page or service (brief, section 7):
+// "Hi, I'd like to know about Trademark Registration."
+export const whatsappAbout = (name) => whatsappHref(name ? WHATSAPP_MESSAGES.page.replace("{page}", name) : WHATSAPP_MESSAGES.general);

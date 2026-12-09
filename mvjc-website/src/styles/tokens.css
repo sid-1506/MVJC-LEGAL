@@ -1,16 +1,21 @@
-/* MVJC Legal Consultancy design tokens.
-   The look: a warm paper page, near-black type in capitals, thin hairlines, flat boxes and dark,
-   moody photographs. The logo's gold and burgundy stay as small accents.
-   Fonts are self-hosted (Latin subset, public/fonts). Headings use Gilroy when it is installed or
-   self-hosted; otherwise Plus Jakarta Sans. To self-host Gilroy, put the .woff2 files in
-   /public/fonts and add @font-face rules named "Gilroy" here. */
+/* MVJC Legal & Business Consultancy design tokens.
+   The look follows the client's reference layout: a soft outer page, one large light rounded
+   canvas, very light cards without borders, small filled pill labels, large tight sans-serif
+   headings in two tones, black pill buttons with a round arrow beside them. The palette is the
+   site's own: warm paper, near-black ink, charcoal and the logo's gold, with burgundy for the stamp.
+   Type: Inter Tight (self-hosted, Latin subset), the closest open font to the reference;
+   Cinzel only for the brand name. */
 @font-face {
-  font-family: "DM Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
-  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+  font-family: "Inter Tight"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("/fonts/inter-tight-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap;
-  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-family: "Sora"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("/fonts/sora-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Urbanist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/fonts/urbanist-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Cinzel"; font-style: normal; font-weight: 600 700; font-display: swap;
@@ -18,60 +23,72 @@
 }
 
 :root {
-  /* Paper (light) */
-  --cream: #f1ece5;          /* page background */
-  --cream-2: #f8f5f0;        /* raised panels, form */
-  --cream-3: #e6dfd5;        /* alternate sections */
+  /* Paper */
+  --page: #eee9e2;           /* outer page background */
+  --paper: #fdfcfa;          /* canvas and section shells */
+  --paper-2: #e6dfd5;        /* lines on cards */
+  --card-base: #f5f1eb;      /* cards on the canvas */
+  --card: var(--card-base);  /* cards (each section sets its own) */
 
-  /* Ink and charcoal (dark) */
-  --ink: #16110f;            /* headings, text, primary buttons */
-  --char-900: #0c0a09;       /* footer base, loading screen */
-  --char-800: #141110;       /* dark sections and dark cards */
+  /* Ink and charcoal */
+  --ink: #16110f;
+  --char-900: #0c0a09;
+  --char-800: #141110;       /* dark shells and dark cards */
   --char-700: #1d1917;
-  --char-600: #272220;       /* cards on dark sections */
-  --char-500: #3a3330;       /* borders on dark */
+  --char-600: #272220;
+  --char-500: #3a3330;
 
-  /* Logo colours, used as accents */
-  --burgundy: #4a1420;       /* stamp ink, "Most requested" tag */
-  --logo-gold: #c9a46a;      /* gold on dark, call button */
-  --matte-gold: #ae8c62;     /* doodle strokes and fine lines on paper (never text) */
+  /* Logo colours */
+  --burgundy: #4a1420;
+  --gold: #c9a46a;           /* on dark, and buttons with ink text */
+  --gold-soft: #e2cba3;
   --gold-text: #7b5e36;      /* small gold text on paper (AA) */
 
   /* Text */
-  --text-muted: #6a6259;     /* secondary text */
-  --text-soft: #8a8279;      /* large secondary text, field underlines (3:1) */
-  --text-dim: #cfc7bb;       /* faded words before they light up */
-  --on-dark: #e4dcd0;        /* body text on dark */
-  --on-dark-muted: #b3aa9e;  /* secondary text on dark */
-  --footer-link: #f1ece5;
+  --text-muted: #5c554e;     /* secondary text (AA on canvas and cards) */
+  --tone-2: #6a625a;         /* second tone of headings (AA on the canvas) */
+  --on-dark: #e9e2d8;
+  --on-dark-muted: #b3aa9e;
+  --tone-2-dark: #9d9488;
 
   /* Lines and status */
-  --line: #d9d1c5;
-  --line-strong: #bfb5a6;
-  --line-dark: rgba(228, 220, 208, 0.22);  /* hairlines on dark */
+  --line: #ddd5ca;
+  --line-strong: #c4b9aa;
+  --line-dark: rgba(233, 226, 216, 0.18);
   --success: #3f6b33;
   --error: #b42318;
+  --error-on-dark: #f4b0a5;
 
   /* Type */
-  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-head: "Gilroy", "Plus Jakarta Sans", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --font-brand: "Cinzel", "Trajan Pro", "Times New Roman", serif;
 
+  /* Shape */
+  --r-xl: 28px;              /* canvas and section shells */
+  --r-lg: 20px;              /* cards */
+  --r-md: 14px;              /* small cards, inputs */
+  --r-pill: 999px;
+  --shadow: 0 1px 2px rgba(22, 17, 15, 0.04), 0 12px 32px -18px rgba(22, 17, 15, 0.22);
+
   /* Layout: mobile first (360px), then 768 / 1024 / 1280 */
-  --max: 1360px;
-  --pad: 20px;               /* page gutter */
-  --section: 72px;           /* vertical section padding */
-  --header-h: 64px;
-  --bar-h: 0px;              /* height of the fixed Call / WhatsApp bar (mobile only) */
-  --radius: 0px;
+  --max: 1280px;
+  --gutter: 12px;            /* space between the screen edge and a shell */
+  --pad: 18px;               /* padding inside a shell */
+  --gap: 12px;               /* between cards */
+  --section-gap: 12px;       /* between shells */
+  --topbar-h: 0px;            /* no top strip */
+  --nav-h: 64px;
+  --header-h: calc(var(--topbar-h) + var(--nav-h));
+  --bar-h: 64px;             /* fixed Call / WhatsApp / Enquire bar (phones only) */
 }
 
 @media (min-width: 768px) {
-  :root { --pad: 32px; --section: 96px; }
+  :root { --gutter: 20px; --pad: 36px; --gap: 16px; --section-gap: 16px; --bar-h: 0px; }
 }
 @media (min-width: 1024px) {
-  :root { --pad: 48px; --section: 120px; --header-h: 84px; }
+  :root { --pad: 56px; --gap: 20px; --nav-h: 76px; }
 }
 @media (min-width: 1280px) {
-  :root { --pad: 56px; }
+  :root { --pad: 64px; }
 }

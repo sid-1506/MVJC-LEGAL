@@ -1,17 +1,16 @@
 import { useId } from "react";
 
-// Rubber stamp in the brand's ink: a double ring with "MVJC LEGAL CONSULTANCY" around it, the
+// Rubber stamp in the brand's ink: a double ring with the firm's name around it, the
 // logo's shield-and-pillar mark in the centre and a band with the message, e.g.
 // <RegisteredStamp text="BUSINESS REGISTERED ✓" size={160} />.
 //
 // landed:  true  = drop onto the page now (lands with a spring, a small ink splash, one gold sweep)
 //          false = wait above the page, invisible
-//          unset = shown at rest, unless a parent with [data-doodle-stamp] is still waiting for
-//                  the scroll line to reach it (see components/layout/ScrollDoodle.jsx)
+//          unset = shown at rest
 // tone:    "ink" (burgundy, for cream paper) or "gold" (for dark sections)
 // The slightly worn look comes from an SVG mask of small specks, not a filter.
 
-// The mark's geometry is the logo's own (brand/mvjc-legal-consultancy-logo), in a 200 x 240 box.
+// The mark's geometry follows the supplied icon (public/brand/icon-*.svg), in a 200 x 240 box.
 const SHIELD = "M100 16 C122 30 150 34 178 28 L178 118 C178 168 146 204 100 226 C54 204 22 168 22 118 L22 28 C50 34 78 30 100 16 Z";
 
 // Fixed specks and scratches for the worn-ink mask: [cx, cy, r].
